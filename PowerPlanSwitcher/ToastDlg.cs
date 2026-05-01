@@ -32,6 +32,7 @@ public partial class ToastDlg : Form
     {
         InitializeComponent();
         dpiImageScaler = new DpiImageScaler(this);
+        LblTitle.Text = UiText.ToastTitle;
     }
 
     protected override void OnLoad(EventArgs e)

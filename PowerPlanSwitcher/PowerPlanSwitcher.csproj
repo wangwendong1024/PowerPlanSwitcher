@@ -1,11 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net6.0-windows7.0</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Product>$(AppProductName)</Product>
+    <Company>$(AppPublisherName)</Company>
     <VersionPrefix>1.2.8</VersionPrefix>
     <VersionSuffix>rc4</VersionSuffix>
     <ApplicationIcon>Resources\power_surge.ico</ApplicationIcon>
@@ -24,11 +26,12 @@ PowerPlanSwitcher is using the following tools, resources and libraries:
 - [HotkeyManager](https://github.com/SebastianBecker2/HotkeyManager)
 - [DotNet.Glob](https://github.com/dazinator/DotNet.Glob)
 - [AutoFac](https://autofac.org/)</Description>
-    <Authors>Sebastian Becker</Authors>
+    <Authors>$(AppPublisherName)</Authors>
     <AssemblyVersion></AssemblyVersion>
     <FileVersion></FileVersion>
     <PlatformTarget>x64</PlatformTarget>
     <Platforms>x64</Platforms>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <NeutralLanguage>en</NeutralLanguage>
     <PublishDir>bin\publish\</PublishDir>
   </PropertyGroup>
@@ -46,7 +49,7 @@ PowerPlanSwitcher is using the following tools, resources and libraries:
     <PackageReference Include="Vanara.PInvoke.Security" Version="4.2.1" />
     <PackageReference Include="Vanara.PInvoke.User32" Version="4.2.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="System.Management" Version="10.0.1" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\PowerManagement\PowerManagement.csproj" />

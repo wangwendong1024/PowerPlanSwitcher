@@ -44,6 +44,7 @@ public partial class SettingsDlg : Form
         Rules = ruleManager.GetRules().Select(r => new RuleWrapper(r));
 
         InitializeComponent();
+        ApplyLocalizedTexts();
         dpiImageScaler = new DpiImageScaler(this);
         dpiImageScaler.OverrideSource(BtnAddPowerRule, Resources.add);
         dpiImageScaler.OverrideSource(BtnEditPowerRule, Resources.pencil);
@@ -60,20 +61,50 @@ public partial class SettingsDlg : Form
             TacSettingsCategories_SelectedIndexChanged;
         Size = Settings.Default.SettingsDlgSize;
 
-        var text = $"Regular logging only captures critical errors, " +
-            $"such as crash-related exceptions.{Environment.NewLine}" +
-            $"Extended logging may have performance implication." +
-            $"{Environment.NewLine}Extended log files will include basic " +
-            $"information about running processes {Environment.NewLine}" +
-            $"(process ID, executable path and start/stop times) " +
-            $"{Environment.NewLine}which may be considered sensitive data.";
-        TipHints.SetToolTip(PibLoggingInfo, text);
+        TipHints.SetToolTip(PibLoggingInfo, UiText.HintLogging);
 
         TipHints.SetToolTip(
             PibRulesOrderInfo,
-            "Rules are evaluated from top to bottom.\n" +
-            "The first currently triggered rule is applied.\n" +
-            "Move Rule up/down to change priority.");
+            UiText.HintRulesOrder);
+    }
+
+    private void ApplyLocalizedTexts()
+    {
+        BtnOk.Text = UiText.Ok;
+        BtnCancel.Text = UiText.Cancel;
+        BtnAddPowerRule.Text = UiText.CreateRule;
+        BtnEditPowerRule.Text = UiText.EditRule;
+        BtnAscentPowerRule.Text = UiText.MoveRuleUp;
+        BtnDescentPowerRule.Text = UiText.MoveRuleDown;
+        BtnDeletePowerRule.Text = UiText.DeleteRule;
+        LblRulesOrderHint.Text = UiText.RulesOrderHint;
+        BtnRemoveIcon.Text = UiText.RemoveIcon;
+        BtnSetIcon.Text = UiText.SetIcon;
+        BtnSetHotkey.Text = UiText.SetHotkey;
+        BtnRemoveHotkey.Text = UiText.RemoveHotkey;
+        TapPowerSchemes.Text = UiText.TabPowerPlans;
+        TapRules.Text = UiText.TabRules;
+        TapOtherSettings.Text = UiText.TabOtherSettings;
+        groupBox4.Text = UiText.GroupCycleHotkey;
+        RdbCycleAll.Text = UiText.CycleAllSchemes;
+        RdbCycleVisible.Text = UiText.CycleVisibleSchemes;
+        BtnRemoveCycleHotkey.Text = UiText.RemoveHotkey;
+        BtnSetCycleHotkey.Text = UiText.SetHotkey;
+        groupBox1.Text = UiText.GroupColorTheme;
+        groupBox3.Text = UiText.GroupNotificationLocation;
+        groupBox2.Text = UiText.GroupLogging;
+        ChbExtendedLogging.Text = UiText.ExtendedLogging;
+        BtnOpenLogFolder.Text = UiText.OpenLogFolder;
+        BtnExportLog.Text = UiText.ExportLog;
+
+        DgcVisible.HeaderText = UiText.HeaderVisible;
+        DgcIcon.HeaderText = UiText.HeaderIcon;
+        DgcName.HeaderText = UiText.HeaderName;
+        DgcHotkey.HeaderText = UiText.HeaderHotkey;
+        DgcRuleDescription.HeaderText = UiText.HeaderDescription;
+        DgcRuleSchemeIcon.HeaderText = UiText.HeaderIcon;
+        DgcRuleSchemeName.HeaderText = UiText.HeaderPowerPlan;
+        DgcTriggerCount.HeaderText = UiText.HeaderTriggered;
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -98,7 +129,7 @@ public partial class SettingsDlg : Form
 
         var cycleHotkey = JsonConvert.DeserializeObject<Hotkey>(
             Settings.Default.CyclePowerSchemeHotkey);
-        LblCycleHotkey.Text = cycleHotkey?.ToString() ?? "[ ---------- ]";
+        LblCycleHotkey.Text = cycleHotkey?.ToString() ?? UiText.EmptyHotkey;
         LblCycleHotkey.Tag = cycleHotkey;
 
         RdbCycleAll.Checked = !Settings.Default.CycleOnlyVisible;
@@ -140,7 +171,7 @@ public partial class SettingsDlg : Form
         {
             if (setting?.Hotkey is null)
             {
-                return "[ ---------- ]";
+                return UiText.EmptyHotkey;
             }
             return setting!.Hotkey.ToString();
         }
@@ -448,7 +479,7 @@ public partial class SettingsDlg : Form
 
         if (dlg.Hotkey is null)
         {
-            cell.Value = "[ ---------- ]";
+            cell.Value = UiText.EmptyHotkey;
             cell.Tag = null;
             return;
         }
@@ -462,30 +493,26 @@ public partial class SettingsDlg : Form
         {
             var duplicateName = duplicate.Cells["DgcName"].Value;
             if (MessageBox.Show(
-                "Hotkey already assigned to Power Plan " +
-                $"'{duplicateName}'.{Environment.NewLine}Do you want to " +
-                $"rebind to '{name}'?",
-                "Hotkey already in use",
+                UiText.RebindFromPowerPlan($"{duplicateName}", $"{name}"),
+                UiText.HotkeyInUseTitle,
                 MessageBoxButtons.YesNo) == DialogResult.No)
             {
                 return;
             }
             var duplicateCell = duplicate.Cells["DgcHotkey"];
-            duplicateCell.Value = "[ ---------- ]";
+            duplicateCell.Value = UiText.EmptyHotkey;
             duplicateCell.Tag = null;
         }
         else if (dlg.Hotkey.Equals(LblCycleHotkey.Tag))
         {
             if (MessageBox.Show(
-                "Hotkey already assigned to cycle through Power Plans." +
-                $"{Environment.NewLine}Do you want to " +
-                $"rebind to '{name}'?",
-                "Hotkey already in use",
+                UiText.RebindFromCycle($"{name}"),
+                UiText.HotkeyInUseTitle,
                 MessageBoxButtons.YesNo) == DialogResult.No)
             {
                 return;
             }
-            LblCycleHotkey.Text = "[ ---------- ]";
+            LblCycleHotkey.Text = UiText.EmptyHotkey;
             LblCycleHotkey.Tag = null;
         }
 
@@ -503,7 +530,7 @@ public partial class SettingsDlg : Form
         var cell = DgvPowerSchemes.SelectedRows[0].Cells["DgcHotkey"];
 
         cell.Tag = null;
-        cell.Value = "[ ---------- ]";
+        cell.Value = UiText.EmptyHotkey;
     }
 
     private void BtnSetCycleHotkey_Click(object sender, EventArgs e)
@@ -516,7 +543,7 @@ public partial class SettingsDlg : Form
 
         if (dlg.Hotkey is null)
         {
-            LblCycleHotkey.Text = "[ ---------- ]";
+            LblCycleHotkey.Text = UiText.EmptyHotkey;
             LblCycleHotkey.Tag = null;
             return;
         }
@@ -528,26 +555,24 @@ public partial class SettingsDlg : Form
         {
             var duplicateName = duplicate.Cells["DgcName"].Value;
             if (MessageBox.Show(
-                "Hotkey already assigned to Power Plan " +
-                $"'{duplicateName}'.{Environment.NewLine}Do you want to " +
-                $"rebind to cycle through Power Plans?",
-                "Hotkey already in use",
+                UiText.RebindToCycle($"{duplicateName}"),
+                UiText.HotkeyInUseTitle,
                 MessageBoxButtons.YesNo) == DialogResult.No)
             {
                 return;
             }
             var duplicateCell = duplicate.Cells["DgcHotkey"];
-            duplicateCell.Value = "[ ---------- ]";
+            duplicateCell.Value = UiText.EmptyHotkey;
             duplicateCell.Tag = null;
         }
 
         LblCycleHotkey.Tag = dlg.Hotkey;
-        LblCycleHotkey.Text = dlg.Hotkey?.ToString() ?? "[ ---------- ]";
+        LblCycleHotkey.Text = dlg.Hotkey?.ToString() ?? UiText.EmptyHotkey;
     }
 
     private void BtnRemoveCycleHotkey_Click(object sender, EventArgs e)
     {
-        LblCycleHotkey.Text = "[ ---------- ]";
+        LblCycleHotkey.Text = UiText.EmptyHotkey;
         LblCycleHotkey.Tag = null;
     }
 

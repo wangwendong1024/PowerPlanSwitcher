@@ -55,16 +55,19 @@ public partial class IdleRuleControl : UserControl
     public IdleRuleControl()
     {
         InitializeComponent();
+        ApplyLocalizedTexts();
         CmbUnit.SelectedIndex = 0;
+        TipHints.SetToolTip(PibCheckExecutionState, UiText.ExecutionStateHint);
+        TipHints.SetToolTip(PibCheckFullscreenApp, UiText.FullscreenHint);
+    }
 
-        var executionStateText = $"Prevent idle when another process set any of these Execution States:" +
-            $"{Environment.NewLine}- ES_AWAYMODE_REQUIRED Forces the system to continue running critical background processes.{Environment.NewLine}" +
-            $"- ES_DISPLAY_REQUIRED Forces the display to be on by resetting the display idle timer.{Environment.NewLine}" +
-            $"- ES_SYSTEM_REQUIRED Forces the system to be in the working state by resetting the system idle timer.";
-        TipHints.SetToolTip(PibCheckExecutionState, executionStateText);
-
-        var fullscreenAppText = $"Prevent idle when the active process is running in fullscreen mode.";
-        TipHints.SetToolTip(PibCheckFullscreenApp, fullscreenAppText);
+    private void ApplyLocalizedTexts()
+    {
+        label1.Text = UiText.IdleThresholdLabel;
+        label2.Text = UiText.CheckExecutionStateLabel;
+        label3.Text = UiText.CheckFullscreenAppsLabel;
+        CmbUnit.Items.Clear();
+        CmbUnit.Items.AddRange([UiText.Seconds, UiText.Minutes, UiText.Hours]);
     }
 
     private void PibCheckExecutionState_Click(object sender, EventArgs e) =>

@@ -14,13 +14,13 @@ public partial class RuleDlg : Form
             .Where(scheme => !string.IsNullOrWhiteSpace(scheme.name))
             .Cast<(Guid schemeGuid, string name)>()];
 
-    private static readonly List<(string name, Type type)> RuleTypes =
+    private static readonly List<Type> RuleTypes =
         [
-            ("Process Rule", typeof(ProcessRuleDto)),
-            ("Power Line Rule", typeof(PowerLineRuleDto)),
-            ("Idle Rule", typeof(IdleRuleDto)),
-            ("Startup Rule", typeof(StartupRuleDto)),
-            ("Shutdown Rule", typeof(ShutdownRuleDto)),
+            typeof(ProcessRuleDto),
+            typeof(PowerLineRuleDto),
+            typeof(IdleRuleDto),
+            typeof(StartupRuleDto),
+            typeof(ShutdownRuleDto),
         ];
 
     private static string GetSelectedString(ComboBox cmb) =>
@@ -33,6 +33,25 @@ public partial class RuleDlg : Form
     {
         InitializeComponent();
         dpiImageScaler = new DpiImageScaler(this);
+        ApplyLocalizedTexts();
+    }
+
+    private void ApplyLocalizedTexts()
+    {
+        Text = UiText.RuleDialogTitle;
+        BtnOk.Text = UiText.Ok;
+        BtnCancel.Text = UiText.Cancel;
+        LblRuleType.Text = UiText.RuleTypeLabel;
+        LblPowerScheme.Text = UiText.PowerPlanLabel;
+        CmbRuleType.Items.Clear();
+        CmbRuleType.Items.AddRange(
+            [
+                UiText.RuleTypeProcess,
+                UiText.RuleTypePowerLine,
+                UiText.RuleTypeIdle,
+                UiText.RuleTypeStartup,
+                UiText.RuleTypeShutdown,
+            ]);
     }
 
     protected override void OnLoad(EventArgs e)
@@ -84,7 +103,7 @@ public partial class RuleDlg : Form
 
     private void BtnOk_Click(object sender, EventArgs e)
     {
-        var ruleType = RuleTypes[CmbRuleType.SelectedIndex].type;
+        var ruleType = RuleTypes[CmbRuleType.SelectedIndex];
         if (ruleType == typeof(ProcessRuleDto))
         {
             RuleDto = PrcProcessRule.Dto;
@@ -131,20 +150,20 @@ public partial class RuleDlg : Form
         }
 
         _ = MessageBox.Show(
-            "Select a Rule Type!",
-            "Invalid input",
+            UiText.SelectRuleTypeError,
+            UiText.InvalidInputTitle,
             MessageBoxButtons.OK,
             MessageBoxIcon.Error);
     }
 
     private void CmbRuleType_SelectedIndexChanged(object sender, EventArgs e)
     {
-        var ruleType = RuleTypes[CmbRuleType.SelectedIndex].type;
+        var ruleType = RuleTypes[CmbRuleType.SelectedIndex];
         if (ruleType == typeof(ProcessRuleDto))
         {
             TipHints.SetToolTip(
                 PibRuleInfo,
-                "A process rule switches power plans based on the presence of a specified process running on the system.");
+                UiText.RuleHintProcess);
             PrcProcessRule.Visible = true;
             PlcPowerLineRule.Visible = false;
             IrcIdleRule.Visible = false;
@@ -153,7 +172,7 @@ public partial class RuleDlg : Form
         {
             TipHints.SetToolTip(
                 PibRuleInfo,
-                "A power line rule switches power plans based on the current power line status (plugged in or on battery).");
+                UiText.RuleHintPowerLine);
             PrcProcessRule.Visible = false;
             PlcPowerLineRule.Visible = true;
             IrcIdleRule.Visible = false;
@@ -162,7 +181,7 @@ public partial class RuleDlg : Form
         {
             TipHints.SetToolTip(
                 PibRuleInfo,
-                "An idle rule switches power plans based on the duration without user input.");
+                UiText.RuleHintIdle);
             PrcProcessRule.Visible = false;
             PlcPowerLineRule.Visible = false;
             IrcIdleRule.Visible = true;
@@ -171,8 +190,7 @@ public partial class RuleDlg : Form
         {
             TipHints.SetToolTip(
                 PibRuleInfo,
-                $"A startup rule switches power plans when the system starts up." +
-                $"{Environment.NewLine}This rule is always triggered and should be the last rule in the list.");
+                UiText.RuleHintStartup);
             PrcProcessRule.Visible = false;
             PlcPowerLineRule.Visible = false;
             IrcIdleRule.Visible = false;
@@ -181,7 +199,7 @@ public partial class RuleDlg : Form
         {
             TipHints.SetToolTip(
                 PibRuleInfo,
-                "A shutdown rule switches power plans when the system is shutting down.");
+                UiText.RuleHintShutdown);
             PrcProcessRule.Visible = false;
             PlcPowerLineRule.Visible = false;
             IrcIdleRule.Visible = false;
@@ -190,7 +208,7 @@ public partial class RuleDlg : Form
         {
             TipHints.SetToolTip(
                 PibRuleInfo,
-                "Select a Rule Type!");
+                UiText.RuleHintUnknown);
             PrcProcessRule.Visible = false;
             PlcPowerLineRule.Visible = false;
             IrcIdleRule.Visible = false;

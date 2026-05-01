@@ -137,7 +137,7 @@ public class PowerManager : IDisposable, IPowerManager
         powerSettingsChangedCallback = new DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS
         {
             Callback = HandlePowerSettingsChanged,
-            Context = nint.Zero
+            Context = IntPtr.Zero
         };
 
         if (PowerSettingRegisterNotification(
@@ -158,7 +158,7 @@ public class PowerManager : IDisposable, IPowerManager
         nint settingPtr)
     {
         if (eventType != (uint)User32.PowerBroadcastType.PBT_POWERSETTINGCHANGE
-            || settingPtr == nint.Zero)
+            || settingPtr == IntPtr.Zero)
         {
             return Win32Error.NO_ERROR;
         }
@@ -216,7 +216,7 @@ public class PowerManager : IDisposable, IPowerManager
 
         if (disposing)
         {
-            if (powerSettingsChangedCallbackHandler != nint.Zero)
+            if (powerSettingsChangedCallbackHandler.DangerousGetHandle() != IntPtr.Zero)
             {
                 _ = PowerSettingUnregisterNotification(
                     powerSettingsChangedCallbackHandler);

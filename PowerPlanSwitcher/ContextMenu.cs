@@ -63,6 +63,7 @@ internal class ContextMenu : ContextMenuStrip
         AddPowerSchemes(activeSchemeGuid);
         _ = Items.Add(new ToolStripSeparator());
         AddSettingsButton();
+        AddLanguageButton();
         AddAboutButton();
         _ = Items.Add(new ToolStripSeparator());
         AddCloseButton();
@@ -75,7 +76,9 @@ internal class ContextMenu : ContextMenuStrip
         var activeSchemeGuid = ActiveSchemeGuid;
         foreach (var (guid, menuItem, label) in schemeButtons)
         {
-            menuItem.Text = (guid == activeSchemeGuid ? "(Active) " : string.Empty) + label;
+            menuItem.Text = (guid == activeSchemeGuid
+                ? UiText.ActivePrefix
+                : string.Empty) + label;
         }
     }
 
@@ -91,7 +94,9 @@ internal class ContextMenu : ContextMenuStrip
             var button = new ToolStripMenuItem
             {
                 Image = scheme.Icon,
-                Text = (activeSchemeGuid == scheme.Guid ? "(Active) " : string.Empty)
+                Text = (activeSchemeGuid == scheme.Guid
+                    ? UiText.ActivePrefix
+                    : string.Empty)
                     + (scheme.Name ?? scheme.Guid.ToString()),
             };
 
@@ -117,7 +122,7 @@ internal class ContextMenu : ContextMenuStrip
     {
         var button = new ToolStripMenuItem
         {
-            Text = "Open settings..."
+            Text = UiText.OpenSettings
         };
 
         button.Click += (_, _) =>
@@ -137,11 +142,67 @@ internal class ContextMenu : ContextMenuStrip
         _ = Items.Add(button);
     }
 
+    private void AddLanguageButton()
+    {
+        var languageMenu = new ToolStripMenuItem
+        {
+            Text = UiText.Language
+        };
+
+        AddLanguageOption(languageMenu, UiText.LanguageAuto, "auto");
+        AddLanguageOption(languageMenu, UiText.LanguageChinese, "zh-CN");
+        AddLanguageOption(languageMenu, UiText.LanguageEnglish, "en-US");
+
+        _ = Items.Add(languageMenu);
+    }
+
+    private static void AddLanguageOption(
+        ToolStripMenuItem parent,
+        string label,
+        string settingValue)
+    {
+        var item = new ToolStripMenuItem
+        {
+            Text = label,
+            Checked = string.Equals(
+                Settings.Default.UiLanguage ?? "auto",
+                settingValue,
+                StringComparison.OrdinalIgnoreCase)
+        };
+
+        item.Click += (_, _) => ApplyLanguage(settingValue);
+        parent.DropDownItems.Add(item);
+    }
+
+    private static void ApplyLanguage(string settingValue)
+    {
+        if (string.Equals(
+            Settings.Default.UiLanguage ?? "auto",
+            settingValue,
+            StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        Settings.Default.UiLanguage = settingValue;
+        Settings.Default.Save();
+
+        if (MessageBox.Show(
+                UiText.RestartPromptMessage,
+                UiText.RestartPromptTitle,
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Information) == DialogResult.Yes)
+        {
+            Application.Restart();
+            Application.Exit();
+        }
+    }
+
     private void AddAboutButton()
     {
         var button = new ToolStripMenuItem
         {
-            Text = "About..."
+            Text = UiText.About
         };
 
         button.Click += (_, _) =>
@@ -157,7 +218,7 @@ internal class ContextMenu : ContextMenuStrip
     {
         var button = new ToolStripMenuItem
         {
-            Text = "Close PowerPlanSwitcher"
+            Text = UiText.CloseApp
         };
 
         button.Click += (_, _) => Application.Exit();

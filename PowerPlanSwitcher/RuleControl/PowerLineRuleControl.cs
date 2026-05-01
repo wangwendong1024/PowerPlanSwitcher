@@ -29,10 +29,16 @@ public partial class PowerLineRuleControl : UserControl
     public PowerLineRuleControl()
     {
         InitializeComponent();
+        ApplyLocalizedTexts();
 
         CmbPowerLineStatus.Items.AddRange([.. PowerLineStatuses
             .Select(PowerLineRuleDto.PowerLineStatusToText)
             .Cast<object>()]);
         CmbPowerLineStatus.SelectedIndex = 0;
+    }
+
+    private void ApplyLocalizedTexts()
+    {
+        label1.Text = UiText.PowerLineStatusLabel;
     }
 }

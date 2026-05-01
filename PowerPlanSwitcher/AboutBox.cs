@@ -8,9 +8,10 @@ internal sealed partial class AboutBox : Form
     public AboutBox()
     {
         InitializeComponent();
-        Text = $"About {AssemblyTitle ?? ""}";
+        Text = UiText.AboutTitle(AssemblyTitle ?? "");
+        okButton.Text = UiText.Ok;
         labelProductName.Text = AssemblyProduct;
-        labelVersion.Text = $"Version {AssemblyInformationalVersion ?? ""}";
+        labelVersion.Text = $"{UiText.VersionPrefix} {AssemblyInformationalVersion ?? ""}";
         labelCopyright.Text = AssemblyCopyright;
         labelCompanyName.Text = AssemblyCompany;
         textBoxDescription.Text = AssemblyDescription;

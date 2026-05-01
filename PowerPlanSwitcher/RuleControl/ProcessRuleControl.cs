@@ -30,12 +30,32 @@ public partial class ProcessRuleControl : UserControl
     public ProcessRuleControl()
     {
         InitializeComponent();
+        ApplyLocalizedTexts();
 
         CmbComparisonType.Items.AddRange([.. ComparisonTypes
-            .Select(ProcessRuleDto.ComparisonTypeToText)
+            .Select(ComparisonTypeToLocalizedText)
             .Cast<object>()]);
         CmbComparisonType.SelectedIndex = 0;
     }
+
+    private void ApplyLocalizedTexts()
+    {
+        label1.Text = UiText.ProcessComparisonLabel;
+        label2.Text = UiText.ProcessPatternLabel;
+        BtnSelectFile.Text = UiText.SelectFile;
+        BtnSelectFolder.Text = UiText.SelectFolder;
+        BtnSelectFromProcess.Text = UiText.SelectFromActiveProcess;
+    }
+
+    private static string ComparisonTypeToLocalizedText(ComparisonType type) =>
+        type switch
+        {
+            ComparisonType.Exact => UiText.ComparisonExact,
+            ComparisonType.StartsWith => UiText.ComparisonStartsWith,
+            ComparisonType.EndsWith => UiText.ComparisonEndsWith,
+            ComparisonType.Wildcard => UiText.ComparisonWildcard,
+            _ => type.ToString(),
+        };
 
     private void BtnSelectPath_Click(object sender, EventArgs e)
     {
@@ -92,22 +112,10 @@ public partial class ProcessRuleControl : UserControl
 
         var text = comparisonType switch
         {
-            ComparisonType.Exact =>
-                $"The processes execution path has to match the pattern completely." +
-                $"{Environment.NewLine}Ignoring case.",
-            ComparisonType.StartsWith =>
-                $"The processes execution path has to start with the provided pattern." +
-                $"{Environment.NewLine}Ignoring case.",
-            ComparisonType.EndsWith =>
-                $"The processes execution path has to end with the provided pattern." +
-                $"{Environment.NewLine}Ignoring case.",
-            ComparisonType.Wildcard =>
-                $"The process’s execution path must match the provided wildcard pattern, using glob‑style matching." +
-                $"{Environment.NewLine}Supports * (match within one folder), ? (single character), and ** (match across any number of folders)." +
-                $"{Environment.NewLine}C:\\Program Files\\*.exe → matches any exe files directly in C:\\Program Files\\" +
-                $"{Environment.NewLine}C:\\Program Files\\**\\*.exe → matches any exe files in any subfolder of C:\\Program Files\\" +
-                $"{Environment.NewLine}C:\\Program Files\\My?pp.exe → matches MyApp.exe and MySpp.exe in C:\\Program Files\\" +
-                $"{Environment.NewLine}Ignoring case.",
+            ComparisonType.Exact => UiText.ComparisonHintExact,
+            ComparisonType.StartsWith => UiText.ComparisonHintStartsWith,
+            ComparisonType.EndsWith => UiText.ComparisonHintEndsWith,
+            ComparisonType.Wildcard => UiText.ComparisonHintWildcard,
             _ => string.Empty,
         };
 

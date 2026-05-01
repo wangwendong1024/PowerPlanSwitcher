@@ -15,6 +15,7 @@ using Serilog.Core;
 using Serilog.Formatting.Json;
 using SevenZip;
 using SystemManagement;
+using System.Globalization;
 
 internal static class Program
 {
@@ -412,6 +413,7 @@ internal static class Program
 
         // To customize application configuration such as set high DPI settings or default font,
         // see https://aka.ms/applicationconfiguration.
+        ApplyUiCultureFromSettings();
         ApplicationConfiguration.Initialize();
         LogDpiEnvironment();
 
@@ -551,5 +553,26 @@ internal static class Program
 
             Application.Run(appContext);
         }
+    }
+
+    internal static void ApplyUiCultureFromSettings()
+    {
+        var configured = Settings.Default.UiLanguage ?? "auto";
+        var selectedCulture = configured switch
+        {
+            "zh-CN" => "zh-CN",
+            "en-US" => "en-US",
+            _ => CultureInfo.InstalledUICulture.Name.StartsWith(
+                    "zh",
+                    StringComparison.OrdinalIgnoreCase)
+                ? "zh-CN"
+                : "en-US",
+        };
+
+        var culture = CultureInfo.GetCultureInfo(selectedCulture);
+        CultureInfo.DefaultThreadCurrentCulture = culture;
+        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        Thread.CurrentThread.CurrentCulture = culture;
+        Thread.CurrentThread.CurrentUICulture = culture;
     }
 }

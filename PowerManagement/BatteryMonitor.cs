@@ -144,7 +144,7 @@ public class BatteryMonitor : IBatteryMonitor, IDisposable
         {
             if (disposing)
             {
-                if (hNotifyPowerSource != IntPtr.Zero)
+                if (hNotifyPowerSource.DangerousGetHandle() != IntPtr.Zero)
                 {
                     UnregisterPowerSettingNotification(hNotifyPowerSource);
                 }

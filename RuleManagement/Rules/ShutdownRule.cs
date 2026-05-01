@@ -31,7 +31,7 @@ public class ShutdownRule(
         }
         // Shutdown was cancelled
         else if (e.Message == WindowMessage.EndSession
-            && e.WParam == 0)
+            && e.WParam == IntPtr.Zero)
         {
             TriggerCount = 0;
         }

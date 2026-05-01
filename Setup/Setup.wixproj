@@ -2,12 +2,14 @@
   <PropertyGroup>
     <OutputName>PowerPlanSwitcher</OutputName>
     <InstallerPlatform>x64</InstallerPlatform>
+    <PublishedAppDir Condition="'$(PublishedAppDir)' == ''">$(MSBuildProjectDirectory)\..\PowerPlanSwitcher\bin\publish</PublishedAppDir>
+    <DefineConstants>$(DefineConstants);PublishedAppDir=$(PublishedAppDir);AppPublisherName=$(AppPublisherName);AppProductName=$(AppProductName)</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
-    <DefineConstants>Debug</DefineConstants>
+    <DefineConstants>$(DefineConstants);Debug</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
-    <DefineConstants>Debug</DefineConstants>
+    <DefineConstants>$(DefineConstants);Debug</DefineConstants>
     <OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
     <IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
   </PropertyGroup>
@@ -36,7 +38,9 @@
     <PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" />
     <PackageReference Include="WixToolset.UI.wixext" Version="6.0.2" />
   </ItemGroup>
-  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
-    <Exec Command="dotnet publish &quot;$(ProjectDir)..\PowerPlanSwitcher&quot; -c $(ConfigurationName) --runtime win-x64 --framework net8.0-windows --no-self-contained /p:PublishReadyToRun=false /p:PublishSingleFile=true" />
+  <Target Name="PublishAppForInstaller"
+          BeforeTargets="BeforeBuild"
+          Condition="'$(SkipAppPublish)' != 'true'">
+    <Exec Command="dotnet restore &quot;$(ProjectDir)..\PowerPlanSwitcher\PowerPlanSwitcher.csproj&quot; --runtime win-x64 --source https://api.nuget.org/v3/index.json &amp;&amp; dotnet publish &quot;$(ProjectDir)..\PowerPlanSwitcher\PowerPlanSwitcher.csproj&quot; -c $(ConfigurationName) --runtime win-x64 --framework net6.0-windows7.0 --self-contained true /p:PublishReadyToRun=false /p:PublishSingleFile=true /p:PublishDir=&quot;$(PublishedAppDir)&quot; /p:AppPublisherName=&quot;$(AppPublisherName)&quot; /p:AppProductName=&quot;$(AppProductName)&quot; --no-restore" />
   </Target>
 </Project>

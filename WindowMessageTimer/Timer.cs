@@ -55,9 +55,12 @@ public sealed class Timer(TimeSpan interval) : IDisposable
 
     public void ChangeInterval(TimeSpan newInterval)
     {
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(
-            newInterval,
-            TimeSpan.Zero);
+        if (newInterval <= TimeSpan.Zero)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(newInterval),
+                "Interval must be greater than zero.");
+        }
 
         interval = newInterval;
 

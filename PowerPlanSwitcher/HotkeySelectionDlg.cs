@@ -13,6 +13,11 @@ public partial class HotkeySelectionDlg : Form
     {
         this.hotkeyManager = hotkeyManager;
         InitializeComponent();
+        Text = UiText.HotkeyDialogTitle;
+        BtnOk.Text = UiText.Ok;
+        BtnCancel.Text = UiText.Cancel;
+        label1.Text = UiText.SelectedHotkey;
+        LblHotkeyPreview.Text = UiText.EmptyHotkey;
     }
 
     protected override void OnLoad(EventArgs e)

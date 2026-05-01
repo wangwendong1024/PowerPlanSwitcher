@@ -21,6 +21,15 @@ public partial class CreatePasswordDlg : Form
     {
         InitializeComponent();
         dpiImageScaler = new DpiImageScaler(this);
+        ApplyLocalizedTexts();
+    }
+
+    private void ApplyLocalizedTexts()
+    {
+        Text = UiText.SetPasswordTitle;
+        BtnOkay.Text = UiText.Ok;
+        btnCancel.Text = UiText.Cancel;
+        label1.Text = UiText.PasswordDialogHint;
     }
 
     private void BtnRandomize_Click(object sender, EventArgs e)
@@ -52,8 +61,8 @@ public partial class CreatePasswordDlg : Form
         catch (Exception ex)
         {
             _ = MessageBox.Show(
-                $"Failed to copy to clipboard: {ex.Message}",
-                "Clipboard Error",
+                UiText.ClipboardErrorMessage(ex.Message),
+                UiText.ClipboardErrorTitle,
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
         }

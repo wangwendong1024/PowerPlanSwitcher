@@ -75,6 +75,7 @@ public partial class IconSelectionDlg : Form
     public IconSelectionDlg()
     {
         InitializeComponent();
+        ApplyLocalizedTexts();
 
         using (var loadingMs = new MemoryStream(Resources.loading))
         using (var loadingImage = Image.FromStream(loadingMs, false, false))
@@ -103,6 +104,15 @@ public partial class IconSelectionDlg : Form
         filteredMapping = [.. imageCache.Keys];
 
         RebuildIconList();
+    }
+
+    private void ApplyLocalizedTexts()
+    {
+        Text = UiText.IconSelectionTitle;
+        BtnOk.Text = UiText.Ok;
+        BtnCancel.Text = UiText.Cancel;
+        label1.Text = UiText.FilterLabel;
+        BtnSelectFile.Text = UiText.SelectFromFile;
     }
 
     protected override void OnShown(EventArgs e)
@@ -195,9 +205,8 @@ public partial class IconSelectionDlg : Form
                 "Failed to load user-selected icon file {FilePath}",
                 dlg.FileName);
             _ = MessageBox.Show(
-                "The selected file could not be loaded as an icon image. " +
-                "Please choose a valid PNG, JPG, BMP, TIFF, or GIF image.",
-                "Invalid image file",
+                UiText.InvalidImageFileMessage,
+                UiText.InvalidImageFileTitle,
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);
             return;

@@ -6,7 +6,21 @@ public partial class ProcessSelectionDlg : Form
 {
     public IProcess? SelectedProcess { get; set; }
 
-    public ProcessSelectionDlg() => InitializeComponent();
+    public ProcessSelectionDlg()
+    {
+        InitializeComponent();
+        ApplyLocalizedTexts();
+    }
+
+    private void ApplyLocalizedTexts()
+    {
+        Text = UiText.SelectProcessTitle;
+        BtnOk.Text = UiText.Ok;
+        BtnCancel.Text = UiText.Cancel;
+        DgcProcessName.HeaderText = UiText.HeaderName;
+        DgcProcessStartTime.HeaderText = UiText.HeaderStartTime;
+        DgcProcessPath.HeaderText = UiText.HeaderPath;
+    }
 
     protected override void OnLoad(EventArgs e)
     {
