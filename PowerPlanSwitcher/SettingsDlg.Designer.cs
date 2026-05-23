@@ -81,6 +81,11 @@ namespace PowerPlanSwitcher
             ChbExtendedLogging = new CheckBox();
             BtnOpenLogFolder = new Button();
             BtnExportLog = new Button();
+            groupBoxGatewayWatchdog = new GroupBox();
+            tableLayoutPanelGatewayWatchdog = new TableLayoutPanel();
+            ChbGatewayWatchdogEnabled = new CheckBox();
+            LblGatewayWatchdogHost = new Label();
+            TxbGatewayWatchdogHost = new TextBox();
             TipHints = new ToolTip(components);
             ((System.ComponentModel.ISupportInitialize)DgvPowerSchemes).BeginInit();
             ((System.ComponentModel.ISupportInitialize)DgvRules).BeginInit();
@@ -101,6 +106,8 @@ namespace PowerPlanSwitcher
             groupBox2.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)PibLoggingInfo).BeginInit();
+            groupBoxGatewayWatchdog.SuspendLayout();
+            tableLayoutPanelGatewayWatchdog.SuspendLayout();
             SuspendLayout();
             // 
             // DgvPowerSchemes
@@ -488,12 +495,14 @@ namespace PowerPlanSwitcher
             tableLayoutPanel5.Controls.Add(groupBox1, 0, 1);
             tableLayoutPanel5.Controls.Add(groupBox3, 1, 1);
             tableLayoutPanel5.Controls.Add(groupBox2, 2, 1);
+            tableLayoutPanel5.Controls.Add(groupBoxGatewayWatchdog, 0, 2);
             tableLayoutPanel5.Dock = DockStyle.Fill;
             tableLayoutPanel5.Location = new Point(3, 3);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
-            tableLayoutPanel5.RowCount = 2;
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 55F));
+            tableLayoutPanel5.RowCount = 3;
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 45F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 35F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel5.Size = new Size(1138, 303);
             tableLayoutPanel5.TabIndex = 30;
             // 
@@ -735,6 +744,66 @@ namespace PowerPlanSwitcher
             BtnExportLog.UseVisualStyleBackColor = true;
             BtnExportLog.Click += BtnExportLog_Click;
             // 
+            // groupBoxGatewayWatchdog
+            // 
+            tableLayoutPanel5.SetColumnSpan(groupBoxGatewayWatchdog, 3);
+            groupBoxGatewayWatchdog.Controls.Add(tableLayoutPanelGatewayWatchdog);
+            groupBoxGatewayWatchdog.Dock = DockStyle.Fill;
+            groupBoxGatewayWatchdog.Location = new Point(3, 243);
+            groupBoxGatewayWatchdog.Name = "groupBoxGatewayWatchdog";
+            groupBoxGatewayWatchdog.Size = new Size(1132, 57);
+            groupBoxGatewayWatchdog.TabIndex = 35;
+            groupBoxGatewayWatchdog.TabStop = false;
+            groupBoxGatewayWatchdog.Text = "Gateway Watchdog";
+            // 
+            // tableLayoutPanelGatewayWatchdog
+            // 
+            tableLayoutPanelGatewayWatchdog.ColumnCount = 4;
+            tableLayoutPanelGatewayWatchdog.ColumnStyles.Add(new ColumnStyle());
+            tableLayoutPanelGatewayWatchdog.ColumnStyles.Add(new ColumnStyle());
+            tableLayoutPanelGatewayWatchdog.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanelGatewayWatchdog.ColumnStyles.Add(new ColumnStyle());
+            tableLayoutPanelGatewayWatchdog.Controls.Add(ChbGatewayWatchdogEnabled, 0, 0);
+            tableLayoutPanelGatewayWatchdog.Controls.Add(LblGatewayWatchdogHost, 1, 0);
+            tableLayoutPanelGatewayWatchdog.Controls.Add(TxbGatewayWatchdogHost, 2, 0);
+            tableLayoutPanelGatewayWatchdog.Dock = DockStyle.Fill;
+            tableLayoutPanelGatewayWatchdog.Location = new Point(3, 19);
+            tableLayoutPanelGatewayWatchdog.Name = "tableLayoutPanelGatewayWatchdog";
+            tableLayoutPanelGatewayWatchdog.RowCount = 1;
+            tableLayoutPanelGatewayWatchdog.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanelGatewayWatchdog.Size = new Size(1126, 35);
+            tableLayoutPanelGatewayWatchdog.TabIndex = 0;
+            // 
+            // ChbGatewayWatchdogEnabled
+            // 
+            ChbGatewayWatchdogEnabled.Anchor = AnchorStyles.Left;
+            ChbGatewayWatchdogEnabled.AutoSize = true;
+            ChbGatewayWatchdogEnabled.Location = new Point(3, 8);
+            ChbGatewayWatchdogEnabled.Name = "ChbGatewayWatchdogEnabled";
+            ChbGatewayWatchdogEnabled.Size = new Size(252, 19);
+            ChbGatewayWatchdogEnabled.TabIndex = 0;
+            ChbGatewayWatchdogEnabled.Text = "Restart Windows if the gateway stays unreachable";
+            ChbGatewayWatchdogEnabled.UseVisualStyleBackColor = true;
+            // 
+            // LblGatewayWatchdogHost
+            // 
+            LblGatewayWatchdogHost.Anchor = AnchorStyles.Left;
+            LblGatewayWatchdogHost.AutoSize = true;
+            LblGatewayWatchdogHost.Location = new Point(261, 10);
+            LblGatewayWatchdogHost.Name = "LblGatewayWatchdogHost";
+            LblGatewayWatchdogHost.Size = new Size(148, 15);
+            LblGatewayWatchdogHost.TabIndex = 1;
+            LblGatewayWatchdogHost.Text = "Gateway/IP (empty = auto):";
+            // 
+            // TxbGatewayWatchdogHost
+            // 
+            TxbGatewayWatchdogHost.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            TxbGatewayWatchdogHost.Location = new Point(415, 6);
+            TxbGatewayWatchdogHost.Name = "TxbGatewayWatchdogHost";
+            TxbGatewayWatchdogHost.PlaceholderText = "192.168.1.1";
+            TxbGatewayWatchdogHost.Size = new Size(708, 23);
+            TxbGatewayWatchdogHost.TabIndex = 2;
+            // 
             // TipHints
             // 
             TipHints.ShowAlways = true;
@@ -777,6 +846,9 @@ namespace PowerPlanSwitcher
             tableLayoutPanel3.ResumeLayout(false);
             tableLayoutPanel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)PibLoggingInfo).EndInit();
+            groupBoxGatewayWatchdog.ResumeLayout(false);
+            tableLayoutPanelGatewayWatchdog.ResumeLayout(false);
+            tableLayoutPanelGatewayWatchdog.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -833,5 +905,10 @@ namespace PowerPlanSwitcher
         private DataGridViewCheckBoxColumn DgcTriggerCount;
         private PictureBox PibRulesOrderInfo;
         private Label LblRulesOrderHint;
+        private GroupBox groupBoxGatewayWatchdog;
+        private TableLayoutPanel tableLayoutPanelGatewayWatchdog;
+        private CheckBox ChbGatewayWatchdogEnabled;
+        private Label LblGatewayWatchdogHost;
+        private TextBox TxbGatewayWatchdogHost;
     }
 }

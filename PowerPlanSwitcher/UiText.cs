@@ -63,6 +63,17 @@ internal static class UiText
     public static string GroupColorTheme => IsChinese ? "颜色主题" : "Color Theme";
     public static string GroupNotificationLocation => IsChinese ? "通知位置" : "Notification Location";
     public static string GroupLogging => IsChinese ? "日志" : "Logging";
+    public static string GroupGatewayWatchdog => IsChinese ? "网关监控" : "Gateway Watchdog";
+    public static string GatewayWatchdogEnabled =>
+        IsChinese
+            ? "网关持续不可达时自动重启 Windows"
+            : "Restart Windows if the gateway stays unreachable";
+    public static string GatewayWatchdogHostLabel =>
+        IsChinese ? "网关/IP（留空自动检测）：" : "Gateway/IP (empty = auto):";
+    public static string GatewayWatchdogHint =>
+        IsChinese
+            ? "每 10 秒 ping 一次；连续 5 分钟失败后重启 Windows。"
+            : "Pings every 10 seconds. Restarts Windows after 5 minutes of continuous failures.";
     public static string ExtendedLogging => IsChinese ? "扩展日志" : "Extended Logging";
     public static string OpenLogFolder => IsChinese ? "打开日志目录" : "Open log folder";
     public static string ExportLog => IsChinese ? "导出日志到压缩包" : "Export log to zip";

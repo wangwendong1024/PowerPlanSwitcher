@@ -66,6 +66,14 @@ public partial class SettingsDlg : Form
         TipHints.SetToolTip(
             PibRulesOrderInfo,
             UiText.HintRulesOrder);
+        TipHints.SetToolTip(
+            ChbGatewayWatchdogEnabled,
+            UiText.GatewayWatchdogHint);
+        TipHints.SetToolTip(
+            TxbGatewayWatchdogHost,
+            UiText.GatewayWatchdogHint);
+        ChbGatewayWatchdogEnabled.CheckedChanged +=
+            (_, _) => UpdateGatewayWatchdogControls();
     }
 
     private void ApplyLocalizedTexts()
@@ -93,6 +101,9 @@ public partial class SettingsDlg : Form
         groupBox1.Text = UiText.GroupColorTheme;
         groupBox3.Text = UiText.GroupNotificationLocation;
         groupBox2.Text = UiText.GroupLogging;
+        groupBoxGatewayWatchdog.Text = UiText.GroupGatewayWatchdog;
+        ChbGatewayWatchdogEnabled.Text = UiText.GatewayWatchdogEnabled;
+        LblGatewayWatchdogHost.Text = UiText.GatewayWatchdogHostLabel;
         ChbExtendedLogging.Text = UiText.ExtendedLogging;
         BtnOpenLogFolder.Text = UiText.OpenLogFolder;
         BtnExportLog.Text = UiText.ExportLog;
@@ -160,6 +171,10 @@ public partial class SettingsDlg : Form
         }
 
         ChbExtendedLogging.Checked = Settings.Default.ExtendedLogging;
+        ChbGatewayWatchdogEnabled.Checked =
+            Settings.Default.GatewayWatchdogEnabled;
+        TxbGatewayWatchdogHost.Text = Settings.Default.GatewayWatchdogHost;
+        UpdateGatewayWatchdogControls();
 
         base.OnLoad(e);
     }
@@ -276,6 +291,10 @@ public partial class SettingsDlg : Form
             CmbPopUpWindowGlobal.SelectedItem as string;
 
         Settings.Default.ExtendedLogging = ChbExtendedLogging.Checked;
+        Settings.Default.GatewayWatchdogEnabled =
+            ChbGatewayWatchdogEnabled.Checked;
+        Settings.Default.GatewayWatchdogHost =
+            TxbGatewayWatchdogHost.Text.Trim();
 
         Settings.Default.Save();
 
@@ -609,4 +628,7 @@ public partial class SettingsDlg : Form
 
     private void BtnExportLog_Click(object sender, EventArgs e) =>
         Program.ExportLog();
+
+    private void UpdateGatewayWatchdogControls() =>
+        TxbGatewayWatchdogHost.Enabled = ChbGatewayWatchdogEnabled.Checked;
 }

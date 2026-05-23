@@ -14,6 +14,7 @@ internal class AppContext : ApplicationContext
 {
     private IPowerManager PowerManager { get; init; }
     private TrayIcon TrayIcon { get; init; }
+    private IGatewayWatchdogMonitor GatewayWatchdogMonitor { get; init; }
     private SynchronizationContext UiSynchronizationContext { get; }
     private Guid BaselineSchemeGuid { get; set; }
     private Guid LastHandledSystemSchemeGuid { get; set; }
@@ -24,10 +25,12 @@ internal class AppContext : ApplicationContext
         RuleManager ruleManager,
         IProcessMonitor processMonitor,
         IIdleMonitor idleMonitor,
+        IGatewayWatchdogMonitor gatewayWatchdogMonitor,
         IWindowMessageMonitor windowMessageMonitor)
     {
         TrayIcon = trayIcon;
         PowerManager = powerManager;
+        GatewayWatchdogMonitor = gatewayWatchdogMonitor;
         UiSynchronizationContext =
             SynchronizationContext.Current
             ?? new WindowsFormsSynchronizationContext();
@@ -53,6 +56,7 @@ internal class AppContext : ApplicationContext
 
         processMonitor.StartMonitoring();
         idleMonitor.StartMonitoring();
+        gatewayWatchdogMonitor.StartMonitoring();
         windowMessageMonitor.StartMonitoring();
         ruleManager.StartMonitoring();
     }
@@ -165,6 +169,7 @@ internal class AppContext : ApplicationContext
     {
         if (disposing)
         {
+            GatewayWatchdogMonitor.StopMonitoring();
             TrayIcon.Dispose();
         }
         base.Dispose(disposing);

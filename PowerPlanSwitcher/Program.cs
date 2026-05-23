@@ -450,6 +450,9 @@ internal static class Program
         _ = builder.RegisterType<SystemManager>()
             .As<ISystemManager>()
             .SingleInstance();
+        _ = builder.RegisterType<GatewayWatchdogMonitor>()
+            .As<IGatewayWatchdogMonitor>()
+            .SingleInstance();
         _ = builder.RegisterType<PowerManager>()
             .As<IPowerManager>()
             .SingleInstance();

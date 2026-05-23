@@ -274,5 +274,29 @@ namespace PowerPlanSwitcher.Properties {
                 this["UiLanguage"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool GatewayWatchdogEnabled {
+            get {
+                return ((bool)(this["GatewayWatchdogEnabled"]));
+            }
+            set {
+                this["GatewayWatchdogEnabled"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string GatewayWatchdogHost {
+            get {
+                return ((string)(this["GatewayWatchdogHost"]));
+            }
+            set {
+                this["GatewayWatchdogHost"] = value;
+            }
+        }
     }
 }

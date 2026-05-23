@@ -1,6 +1,8 @@
 namespace SystemManagement;
 
+using System.Diagnostics;
 using System.Runtime.InteropServices;
+using Serilog;
 using Vanara.PInvoke;
 
 public class SystemManager : ISystemManager
@@ -52,7 +54,43 @@ public class SystemManager : ISystemManager
 
             return coversScreen;
         }
+
+        public static void RestartComputer(string reason)
+        {
+            var comment = string.IsNullOrWhiteSpace(reason)
+                ? "PowerPlanSwitcher requested a restart."
+                : reason.Trim();
+
+            if (comment.Length > 512)
+            {
+                comment = comment[..512];
+            }
+
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = "shutdown.exe",
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            };
+
+            startInfo.ArgumentList.Add("/r");
+            startInfo.ArgumentList.Add("/f");
+            startInfo.ArgumentList.Add("/t");
+            startInfo.ArgumentList.Add("0");
+            startInfo.ArgumentList.Add("/c");
+            startInfo.ArgumentList.Add(comment);
+
+            Log.ForContext("EventType", "System.RestartRequested")
+                .Warning("Requesting system restart. Reason={Reason}", comment);
+
+            _ = Process.Start(startInfo)
+                ?? throw new InvalidOperationException(
+                    "Failed to start shutdown.exe.");
+        }
     }
 
     public bool IsFullscreenAppActive() => Static.IsFullscreenAppActive();
+
+    public void RestartComputer(string reason) =>
+        Static.RestartComputer(reason);
 }
