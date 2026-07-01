@@ -152,6 +152,7 @@ if ($SignOutput) {
 
 $solutionPath = Join-Path $repoRoot "PowerPlanSwitcher.sln"
 $appProjectPath = Join-Path $repoRoot "PowerPlanSwitcher\PowerPlanSwitcher.csproj"
+$serviceProjectPath = Join-Path $repoRoot "PowerPlanSwitcher.WatchdogService\PowerPlanSwitcher.WatchdogService.csproj"
 $setupProjectPath = Join-Path $repoRoot "Setup\Setup.wixproj"
 $artifactRoot = Join-Path $repoRoot "artifacts"
 $installerRoot = Join-Path $artifactRoot "installer"
@@ -167,9 +168,10 @@ New-Item -ItemType Directory -Path $publishDir -Force | Out-Null
 Write-Host "Step 1/4: restore NuGet packages..."
 dotnet restore $solutionPath --source "https://api.nuget.org/v3/index.json"
 dotnet restore $appProjectPath --runtime win-x64 --source "https://api.nuget.org/v3/index.json"
+dotnet restore $serviceProjectPath --runtime win-x64 --source "https://api.nuget.org/v3/index.json"
 dotnet restore $setupProjectPath --source "https://api.nuget.org/v3/index.json"
 
-Write-Host "Step 2/4: publish self-contained app..."
+Write-Host "Step 2/4: publish self-contained app and watchdog service..."
 dotnet publish $appProjectPath `
     -c $Configuration `
     -r win-x64 `
@@ -182,11 +184,33 @@ dotnet publish $appProjectPath `
     --output $publishDir `
     --no-restore
 
+dotnet publish $serviceProjectPath `
+    -c $Configuration `
+    -r win-x64 `
+    --framework net6.0-windows7.0 `
+    --self-contained true `
+    /p:PublishSingleFile=true `
+    /p:PublishReadyToRun=false `
+    /p:AppPublisherName="$publisherName" `
+    /p:AppProductName="PowerPlanSwitcher" `
+    --output $publishDir `
+    --no-restore
+
 $publishedExecutablePath = Join-Path $publishDir "PowerPlanSwitcher.exe"
+$publishedServiceExecutablePath = Join-Path $publishDir "PowerPlanSwitcher.WatchdogService.exe"
 if ($SignOutput) {
     Invoke-SignedFile `
         -SignToolPath $signToolPath `
         -FilePath $publishedExecutablePath `
+        -CertificatePath $signingCertificatePath `
+        -CertificatePassword $signingCertificatePassword `
+        -CertificateThumbprint $signingCertificateThumbprint `
+        -CertificateSubjectName $signingCertificateSubjectName `
+        -TimestampServer $timestampUrl
+
+    Invoke-SignedFile `
+        -SignToolPath $signToolPath `
+        -FilePath $publishedServiceExecutablePath `
         -CertificatePath $signingCertificatePath `
         -CertificatePassword $signingCertificatePassword `
         -CertificateThumbprint $signingCertificateThumbprint `

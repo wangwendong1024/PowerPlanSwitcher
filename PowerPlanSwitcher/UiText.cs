@@ -64,6 +64,8 @@ internal static class UiText
     public static string GroupNotificationLocation => IsChinese ? "通知位置" : "Notification Location";
     public static string GroupLogging => IsChinese ? "日志" : "Logging";
     public static string GroupGatewayWatchdog => IsChinese ? "网关监控" : "Gateway Watchdog";
+    public static string GroupWatchdogService =>
+        IsChinese ? "系统服务监控" : "Watchdog Service";
     public static string GatewayWatchdogEnabled =>
         IsChinese
             ? "网关持续不可达时自动重启 Windows"
@@ -74,6 +76,16 @@ internal static class UiText
         IsChinese
             ? "每 10 秒 ping 一次；连续 5 分钟失败后重启 Windows。"
             : "Pings every 10 seconds. Restarts Windows after 5 minutes of continuous failures.";
+    public static string RemoteSessionWatchdogEnabled =>
+        IsChinese
+            ? "远程连接断开 5 分钟后自动重启 Windows"
+            : "Restart Windows if Remote Desktop stays disconnected";
+    public static string RemoteSessionWatchdogHint =>
+        IsChinese
+            ? "服务先观察到活动远程桌面会话后，若远程会话断开或消失持续 5 分钟则重启 Windows。"
+            : "After the service observes an active Remote Desktop session, Windows restarts if the remote session is disconnected or gone for 5 minutes.";
+    public static string WatchdogServiceConfigurationTitle =>
+        IsChinese ? "系统服务监控配置" : "Watchdog service configuration";
     public static string ExtendedLogging => IsChinese ? "扩展日志" : "Extended Logging";
     public static string OpenLogFolder => IsChinese ? "打开日志目录" : "Open log folder";
     public static string ExportLog => IsChinese ? "导出日志到压缩包" : "Export log to zip";

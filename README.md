@@ -12,6 +12,16 @@ Switch your power plan easily and quickly by clicking the tray-icon.
 
 Or let PowerPlanSwitcher automatically switch between power plans depending on what you do.
 
+## Watchdog service
+
+The MSI installs `PowerPlanSwitcherWatchdog` as an automatic Windows service.
+It runs before user logon and can restart Windows when the configured gateway
+stays unreachable or when a previously active Remote Desktop session remains
+disconnected for 5 minutes.
+
+See [WATCHDOG_SERVICE.md](WATCHDOG_SERVICE.md) for configuration, logs and
+verification commands.
+
 ## Using rules to automatically switch power plans
 
 Create a list of rules that determine which power plan should be active. Rules will be triggered by various events but only the first rule in the list with a trigger of 1 or higher, determines the power plan.

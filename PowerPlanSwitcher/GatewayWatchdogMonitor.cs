@@ -343,8 +343,24 @@ internal sealed class GatewayWatchdogMonitor : IGatewayWatchdogMonitor, IDisposa
                     == System.Net.Sockets.AddressFamily.InterNetwork
                 && !IPAddress.Any.Equals(address)
                 && !IPAddress.None.Equals(address))
+            .OrderByDescending(IsPrivateIpv4Address)
+            .ThenBy(IsBenchmarkIpv4Address)
             .Select(address => address.ToString())
             .FirstOrDefault();
+    }
+
+    private static bool IsPrivateIpv4Address(IPAddress address)
+    {
+        var bytes = address.GetAddressBytes();
+        return bytes[0] == 10
+            || bytes[0] == 192 && bytes[1] == 168
+            || bytes[0] == 172 && bytes[1] >= 16 && bytes[1] <= 31;
+    }
+
+    private static bool IsBenchmarkIpv4Address(IPAddress address)
+    {
+        var bytes = address.GetAddressBytes();
+        return bytes[0] == 198 && (bytes[1] == 18 || bytes[1] == 19);
     }
 
     private static string NormalizeGatewayHost(string? gatewayHost) =>

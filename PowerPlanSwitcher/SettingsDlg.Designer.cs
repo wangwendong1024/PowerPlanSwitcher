@@ -86,6 +86,7 @@ namespace PowerPlanSwitcher
             ChbGatewayWatchdogEnabled = new CheckBox();
             LblGatewayWatchdogHost = new Label();
             TxbGatewayWatchdogHost = new TextBox();
+            ChbRemoteSessionWatchdogEnabled = new CheckBox();
             TipHints = new ToolTip(components);
             ((System.ComponentModel.ISupportInitialize)DgvPowerSchemes).BeginInit();
             ((System.ComponentModel.ISupportInitialize)DgvRules).BeginInit();
@@ -500,9 +501,9 @@ namespace PowerPlanSwitcher
             tableLayoutPanel5.Location = new Point(3, 3);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
             tableLayoutPanel5.RowCount = 3;
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 45F));
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 35F));
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 42F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 32F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 26F));
             tableLayoutPanel5.Size = new Size(1138, 303);
             tableLayoutPanel5.TabIndex = 30;
             // 
@@ -743,35 +744,37 @@ namespace PowerPlanSwitcher
             BtnExportLog.Text = "Export log to zip";
             BtnExportLog.UseVisualStyleBackColor = true;
             BtnExportLog.Click += BtnExportLog_Click;
-            // 
+            //
             // groupBoxGatewayWatchdog
-            // 
+            //
             tableLayoutPanel5.SetColumnSpan(groupBoxGatewayWatchdog, 3);
             groupBoxGatewayWatchdog.Controls.Add(tableLayoutPanelGatewayWatchdog);
             groupBoxGatewayWatchdog.Dock = DockStyle.Fill;
-            groupBoxGatewayWatchdog.Location = new Point(3, 243);
+            groupBoxGatewayWatchdog.Location = new Point(3, 227);
             groupBoxGatewayWatchdog.Name = "groupBoxGatewayWatchdog";
-            groupBoxGatewayWatchdog.Size = new Size(1132, 57);
+            groupBoxGatewayWatchdog.Size = new Size(1132, 73);
             groupBoxGatewayWatchdog.TabIndex = 35;
             groupBoxGatewayWatchdog.TabStop = false;
             groupBoxGatewayWatchdog.Text = "Gateway Watchdog";
             // 
             // tableLayoutPanelGatewayWatchdog
             // 
-            tableLayoutPanelGatewayWatchdog.ColumnCount = 4;
+            tableLayoutPanelGatewayWatchdog.ColumnCount = 3;
             tableLayoutPanelGatewayWatchdog.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanelGatewayWatchdog.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanelGatewayWatchdog.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanelGatewayWatchdog.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanelGatewayWatchdog.Controls.Add(ChbGatewayWatchdogEnabled, 0, 0);
             tableLayoutPanelGatewayWatchdog.Controls.Add(LblGatewayWatchdogHost, 1, 0);
             tableLayoutPanelGatewayWatchdog.Controls.Add(TxbGatewayWatchdogHost, 2, 0);
+            tableLayoutPanelGatewayWatchdog.Controls.Add(ChbRemoteSessionWatchdogEnabled, 0, 1);
+            tableLayoutPanelGatewayWatchdog.SetColumnSpan(ChbRemoteSessionWatchdogEnabled, 3);
             tableLayoutPanelGatewayWatchdog.Dock = DockStyle.Fill;
             tableLayoutPanelGatewayWatchdog.Location = new Point(3, 19);
             tableLayoutPanelGatewayWatchdog.Name = "tableLayoutPanelGatewayWatchdog";
-            tableLayoutPanelGatewayWatchdog.RowCount = 1;
-            tableLayoutPanelGatewayWatchdog.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanelGatewayWatchdog.Size = new Size(1126, 35);
+            tableLayoutPanelGatewayWatchdog.RowCount = 2;
+            tableLayoutPanelGatewayWatchdog.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanelGatewayWatchdog.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanelGatewayWatchdog.Size = new Size(1126, 51);
             tableLayoutPanelGatewayWatchdog.TabIndex = 0;
             // 
             // ChbGatewayWatchdogEnabled
@@ -803,9 +806,20 @@ namespace PowerPlanSwitcher
             TxbGatewayWatchdogHost.PlaceholderText = "192.168.1.1";
             TxbGatewayWatchdogHost.Size = new Size(708, 23);
             TxbGatewayWatchdogHost.TabIndex = 2;
-            // 
+            //
+            // ChbRemoteSessionWatchdogEnabled
+            //
+            ChbRemoteSessionWatchdogEnabled.Anchor = AnchorStyles.Left;
+            ChbRemoteSessionWatchdogEnabled.AutoSize = true;
+            ChbRemoteSessionWatchdogEnabled.Location = new Point(3, 28);
+            ChbRemoteSessionWatchdogEnabled.Name = "ChbRemoteSessionWatchdogEnabled";
+            ChbRemoteSessionWatchdogEnabled.Size = new Size(311, 19);
+            ChbRemoteSessionWatchdogEnabled.TabIndex = 3;
+            ChbRemoteSessionWatchdogEnabled.Text = "Restart Windows if Remote Desktop stays disconnected";
+            ChbRemoteSessionWatchdogEnabled.UseVisualStyleBackColor = true;
+            //
             // TipHints
-            // 
+            //
             TipHints.ShowAlways = true;
             TipHints.UseAnimation = false;
             TipHints.UseFading = false;
@@ -910,5 +924,6 @@ namespace PowerPlanSwitcher
         private CheckBox ChbGatewayWatchdogEnabled;
         private Label LblGatewayWatchdogHost;
         private TextBox TxbGatewayWatchdogHost;
+        private CheckBox ChbRemoteSessionWatchdogEnabled;
     }
 }

@@ -30,6 +30,14 @@
       <RefProjectOutputGroups>Binaries;Content;Satellites</RefProjectOutputGroups>
       <RefTargetDir>INSTALLFOLDER</RefTargetDir>
     </ProjectReference>
+    <ProjectReference Include="..\PowerPlanSwitcher.WatchdogService\PowerPlanSwitcher.WatchdogService.csproj">
+      <Name>PowerPlanSwitcher.WatchdogService</Name>
+      <Project>{5efe42b6-58ae-4e82-ada7-9d5db185421e}</Project>
+      <Private>True</Private>
+      <DoNotHarvest>True</DoNotHarvest>
+      <RefProjectOutputGroups>Binaries;Content;Satellites</RefProjectOutputGroups>
+      <RefTargetDir>INSTALLFOLDER</RefTargetDir>
+    </ProjectReference>
     <ProjectReference Include="..\ProcessManagement\ProcessManagement.csproj" />
     <ProjectReference Include="..\RuleManagement\RuleManagement.csproj" />
     <ProjectReference Include="..\SystemManagement\SystemManagement.csproj" />
@@ -41,6 +49,9 @@
   <Target Name="PublishAppForInstaller"
           BeforeTargets="BeforeBuild"
           Condition="'$(SkipAppPublish)' != 'true'">
-    <Exec Command="dotnet restore &quot;$(ProjectDir)..\PowerPlanSwitcher\PowerPlanSwitcher.csproj&quot; --runtime win-x64 --source https://api.nuget.org/v3/index.json &amp;&amp; dotnet publish &quot;$(ProjectDir)..\PowerPlanSwitcher\PowerPlanSwitcher.csproj&quot; -c $(ConfigurationName) --runtime win-x64 --framework net6.0-windows7.0 --self-contained true /p:PublishReadyToRun=false /p:PublishSingleFile=true /p:PublishDir=&quot;$(PublishedAppDir)&quot; /p:AppPublisherName=&quot;$(AppPublisherName)&quot; /p:AppProductName=&quot;$(AppProductName)&quot; --no-restore" />
+    <Exec Command="dotnet restore &quot;$(ProjectDir)..\PowerPlanSwitcher\PowerPlanSwitcher.csproj&quot; --runtime win-x64 --source https://api.nuget.org/v3/index.json" />
+    <Exec Command="dotnet publish &quot;$(ProjectDir)..\PowerPlanSwitcher\PowerPlanSwitcher.csproj&quot; -c $(ConfigurationName) --runtime win-x64 --framework net6.0-windows7.0 --self-contained true /p:PublishReadyToRun=false /p:PublishSingleFile=true /p:PublishDir=&quot;$(PublishedAppDir)&quot; /p:AppPublisherName=&quot;$(AppPublisherName)&quot; /p:AppProductName=&quot;$(AppProductName)&quot; --no-restore" />
+    <Exec Command="dotnet restore &quot;$(ProjectDir)..\PowerPlanSwitcher.WatchdogService\PowerPlanSwitcher.WatchdogService.csproj&quot; --runtime win-x64 --source https://api.nuget.org/v3/index.json" />
+    <Exec Command="dotnet publish &quot;$(ProjectDir)..\PowerPlanSwitcher.WatchdogService\PowerPlanSwitcher.WatchdogService.csproj&quot; -c $(ConfigurationName) --runtime win-x64 --framework net6.0-windows7.0 --self-contained true /p:PublishReadyToRun=false /p:PublishSingleFile=true /p:PublishDir=&quot;$(PublishedAppDir)&quot; /p:AppPublisherName=&quot;$(AppPublisherName)&quot; /p:AppProductName=&quot;$(AppProductName)&quot; --no-restore" />
   </Target>
 </Project>

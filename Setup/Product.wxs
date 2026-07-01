@@ -53,6 +53,7 @@
                         Directory="PRODUCTFOLDER">
             <Files Include="$(var.PublishedAppDir)\*.*">
                 <Exclude Files="$(var.PublishedAppDir)\PowerPlanSwitcher.exe" />
+                <Exclude Files="$(var.PublishedAppDir)\PowerPlanSwitcher.WatchdogService.exe" />
             </Files>
             <Files Include="$(var.PublishedAppDir)\Resources\*.*"
                    Subdirectory="Resources"/>
@@ -77,6 +78,30 @@
                           WorkingDirectory="PRODUCTFOLDER"
                           Advertise="yes" />
 
+            </Component>
+
+            <Component Id="WatchdogServiceComponent"
+                       Guid="47863103-A5CE-4E6A-9CA7-25C4E5DED287"
+                       Bitness="always64">
+                <File Id="WatchdogService.exe"
+                      Source="$(var.PublishedAppDir)\PowerPlanSwitcher.WatchdogService.exe"
+                      KeyPath="yes" />
+
+                <ServiceInstall Id="WatchdogServiceInstall"
+                                Type="ownProcess"
+                                Name="PowerPlanSwitcherWatchdog"
+                                DisplayName="PowerPlanSwitcher Watchdog Service"
+                                Description="Restarts Windows when the configured gateway stays unreachable or a remote desktop session stays disconnected."
+                                Start="auto"
+                                Account="LocalSystem"
+                                ErrorControl="normal" />
+
+                <ServiceControl Id="WatchdogServiceControl"
+                                Name="PowerPlanSwitcherWatchdog"
+                                Start="install"
+                                Stop="both"
+                                Remove="uninstall"
+                                Wait="yes" />
             </Component>
         </ComponentGroup>
     </Fragment>

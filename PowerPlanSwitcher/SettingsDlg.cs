@@ -72,6 +72,9 @@ public partial class SettingsDlg : Form
         TipHints.SetToolTip(
             TxbGatewayWatchdogHost,
             UiText.GatewayWatchdogHint);
+        TipHints.SetToolTip(
+            ChbRemoteSessionWatchdogEnabled,
+            UiText.RemoteSessionWatchdogHint);
         ChbGatewayWatchdogEnabled.CheckedChanged +=
             (_, _) => UpdateGatewayWatchdogControls();
     }
@@ -101,9 +104,11 @@ public partial class SettingsDlg : Form
         groupBox1.Text = UiText.GroupColorTheme;
         groupBox3.Text = UiText.GroupNotificationLocation;
         groupBox2.Text = UiText.GroupLogging;
-        groupBoxGatewayWatchdog.Text = UiText.GroupGatewayWatchdog;
+        groupBoxGatewayWatchdog.Text = UiText.GroupWatchdogService;
         ChbGatewayWatchdogEnabled.Text = UiText.GatewayWatchdogEnabled;
         LblGatewayWatchdogHost.Text = UiText.GatewayWatchdogHostLabel;
+        ChbRemoteSessionWatchdogEnabled.Text =
+            UiText.RemoteSessionWatchdogEnabled;
         ChbExtendedLogging.Text = UiText.ExtendedLogging;
         BtnOpenLogFolder.Text = UiText.OpenLogFolder;
         BtnExportLog.Text = UiText.ExportLog;
@@ -171,9 +176,14 @@ public partial class SettingsDlg : Form
         }
 
         ChbExtendedLogging.Checked = Settings.Default.ExtendedLogging;
+        var watchdogServiceConfiguration =
+            WatchdogServiceConfiguration.LoadOrDefault();
         ChbGatewayWatchdogEnabled.Checked =
-            Settings.Default.GatewayWatchdogEnabled;
-        TxbGatewayWatchdogHost.Text = Settings.Default.GatewayWatchdogHost;
+            watchdogServiceConfiguration.GatewayWatchdogEnabled;
+        TxbGatewayWatchdogHost.Text =
+            watchdogServiceConfiguration.GatewayHost;
+        ChbRemoteSessionWatchdogEnabled.Checked =
+            watchdogServiceConfiguration.RemoteSessionWatchdogEnabled;
         UpdateGatewayWatchdogControls();
 
         base.OnLoad(e);
@@ -297,6 +307,25 @@ public partial class SettingsDlg : Form
             TxbGatewayWatchdogHost.Text.Trim();
 
         Settings.Default.Save();
+
+        var watchdogServiceConfiguration =
+            WatchdogServiceConfiguration.LoadOrDefault();
+        watchdogServiceConfiguration.GatewayWatchdogEnabled =
+            ChbGatewayWatchdogEnabled.Checked;
+        watchdogServiceConfiguration.GatewayHost =
+            TxbGatewayWatchdogHost.Text.Trim();
+        watchdogServiceConfiguration.RemoteSessionWatchdogEnabled =
+            ChbRemoteSessionWatchdogEnabled.Checked;
+        var serviceConfigurationResult =
+            watchdogServiceConfiguration.SaveAndRestartService();
+        if (!serviceConfigurationResult.Success)
+        {
+            MessageBox.Show(
+                serviceConfigurationResult.Message,
+                UiText.WatchdogServiceConfigurationTitle,
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+        }
 
         DialogResult = DialogResult.OK;
     }

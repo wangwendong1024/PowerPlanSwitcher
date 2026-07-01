@@ -5,6 +5,8 @@ VisualStudioVersion = 17.1.32421.90
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PowerPlanSwitcher", "PowerPlanSwitcher\PowerPlanSwitcher.csproj", "{E7FB44A5-1F4E-49F7-A497-EFCF67AA7B61}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PowerPlanSwitcher.WatchdogService", "PowerPlanSwitcher.WatchdogService\PowerPlanSwitcher.WatchdogService.csproj", "{5EFE42B6-58AE-4E82-ADA7-9D5DB185421E}"
+EndProject
 Project("{B7DD6F7E-DEF8-4E67-B5B7-07EF123DB6F0}") = "Setup", "Setup\Setup.wixproj", "{B3CDE6DA-C803-4E89-B851-207F64567533}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PowerManagement", "PowerManagement\PowerManagement.csproj", "{4CF166FC-5BEB-4961-B5B5-28B05737111D}"
@@ -35,6 +37,14 @@ Global
 		{E7FB44A5-1F4E-49F7-A497-EFCF67AA7B61}.Release|Any CPU.Build.0 = Release|x64
 		{E7FB44A5-1F4E-49F7-A497-EFCF67AA7B61}.Release|x64.ActiveCfg = Release|x64
 		{E7FB44A5-1F4E-49F7-A497-EFCF67AA7B61}.Release|x64.Build.0 = Release|x64
+		{5EFE42B6-58AE-4E82-ADA7-9D5DB185421E}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{5EFE42B6-58AE-4E82-ADA7-9D5DB185421E}.Debug|Any CPU.Build.0 = Debug|x64
+		{5EFE42B6-58AE-4E82-ADA7-9D5DB185421E}.Debug|x64.ActiveCfg = Debug|x64
+		{5EFE42B6-58AE-4E82-ADA7-9D5DB185421E}.Debug|x64.Build.0 = Debug|x64
+		{5EFE42B6-58AE-4E82-ADA7-9D5DB185421E}.Release|Any CPU.ActiveCfg = Release|x64
+		{5EFE42B6-58AE-4E82-ADA7-9D5DB185421E}.Release|Any CPU.Build.0 = Release|x64
+		{5EFE42B6-58AE-4E82-ADA7-9D5DB185421E}.Release|x64.ActiveCfg = Release|x64
+		{5EFE42B6-58AE-4E82-ADA7-9D5DB185421E}.Release|x64.Build.0 = Release|x64
 		{B3CDE6DA-C803-4E89-B851-207F64567533}.Debug|Any CPU.ActiveCfg = Debug|x64
 		{B3CDE6DA-C803-4E89-B851-207F64567533}.Debug|x64.ActiveCfg = Debug|x64
 		{B3CDE6DA-C803-4E89-B851-207F64567533}.Release|Any CPU.ActiveCfg = Release|x64
