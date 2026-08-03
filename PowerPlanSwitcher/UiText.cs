@@ -84,6 +84,56 @@ internal static class UiText
         IsChinese
             ? "服务先观察到活动远程桌面会话后，若远程会话断开或消失持续 5 分钟则重启 Windows。"
             : "After the service observes an active Remote Desktop session, Windows restarts if the remote session is disconnected or gone for 5 minutes.";
+    public static string IncidentRecorderEnabled =>
+        IsChinese
+            ? "启用故障记录器（每秒采样）"
+            : "Enable incident recorder (one-second sampling)";
+    public static string IncidentRecorderHint =>
+        IsChinese
+            ? "故障记录器独立于两个自动重启开关，每秒记录本机网络和远程桌面状态。"
+            : "The incident recorder is independent of both automatic restart switches and records local network and Remote Desktop state every second.";
+    public static string ViewIncidentTimeline =>
+        IsChinese ? "查看故障时间线…" : "View incident timeline...";
+    public static string ExportDiagnosticBundle =>
+        IsChinese ? "导出诊断包…" : "Export diagnostic bundle...";
+    public static string IncidentRecorderTitle =>
+        IsChinese ? "故障记录器" : "Incident recorder";
+    public static string IncidentExportDialogTitle =>
+        IsChinese ? "导出 PowerPlanSwitcher 诊断包" : "Export PowerPlanSwitcher diagnostic bundle";
+    public static string IncidentZipFilter =>
+        IsChinese ? "ZIP 压缩包 (*.zip)|*.zip" : "ZIP archives (*.zip)|*.zip";
+    public static string IncidentCommandStartFailed =>
+        IsChinese ? "无法启动故障记录器命令。" : "The incident recorder command could not be started.";
+    public static string IncidentCommandTimedOut =>
+        IsChinese
+            ? "故障记录器命令运行超过 5 分钟，已停止。请稍后重试并检查系统服务日志。"
+            : "The incident recorder command exceeded 5 minutes and was stopped. Try again and check the service log.";
+    public static string IncidentNoCommandDetails =>
+        IsChinese ? "服务没有返回错误详情。" : "The service did not return error details.";
+    public static string IncidentServiceExecutableMissing(string path) =>
+        IsChinese
+            ? $"未找到故障记录器服务程序：{path}{Environment.NewLine}请修复或重新安装 PowerPlanSwitcher。"
+            : $"The incident recorder service executable was not found: {path}{Environment.NewLine}Repair or reinstall PowerPlanSwitcher.";
+    public static string IncidentCommandFailed(int exitCode, string detail) =>
+        IsChinese
+            ? $"故障记录器命令执行失败（退出代码 {exitCode}）。{Environment.NewLine}{detail}"
+            : $"The incident recorder command failed (exit code {exitCode}).{Environment.NewLine}{detail}";
+    public static string IncidentCommandException(string detail) =>
+        IsChinese
+            ? $"无法完成故障记录器操作：{detail}"
+            : $"The incident recorder operation could not be completed: {detail}";
+    public static string IncidentOutputMissing(string path) =>
+        IsChinese
+            ? $"服务命令已结束，但没有生成有效文件：{path}"
+            : $"The service command completed without creating a valid file: {path}";
+    public static string IncidentReportOpenFailed(string detail) =>
+        IsChinese
+            ? $"故障报告已生成，但无法用默认浏览器打开：{detail}"
+            : $"The incident report was generated but could not be opened in the default browser: {detail}";
+    public static string IncidentExportSucceeded(string path) =>
+        IsChinese
+            ? $"诊断包已导出到：{path}"
+            : $"The diagnostic bundle was exported to: {path}";
     public static string WatchdogServiceConfigurationTitle =>
         IsChinese ? "系统服务监控配置" : "Watchdog service configuration";
     public static string ExtendedLogging => IsChinese ? "扩展日志" : "Extended Logging";

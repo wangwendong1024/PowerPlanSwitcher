@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.1.32421.90
@@ -16,6 +16,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RuleManagement", "RuleManagement\RuleManagement.csproj", "{4DA97782-706D-4BFE-8CFF-68D1F2364031}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RuleManagementTest", "RuleManagementTest\RuleManagementTest.csproj", "{F7CAB55A-B629-49FC-B00E-6CDE4491ACDD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PowerPlanSwitcher.WatchdogService.Tests", "PowerPlanSwitcher.WatchdogService.Tests\PowerPlanSwitcher.WatchdogService.Tests.csproj", "{B6A8BD6E-EF22-4F20-938C-168F37F51571}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SystemManagement", "SystemManagement\SystemManagement.csproj", "{7DEB2FE0-C777-43F8-A318-3D31DC483474}"
 EndProject
@@ -81,6 +83,14 @@ Global
 		{F7CAB55A-B629-49FC-B00E-6CDE4491ACDD}.Release|Any CPU.Build.0 = Release|Any CPU
 		{F7CAB55A-B629-49FC-B00E-6CDE4491ACDD}.Release|x64.ActiveCfg = Release|Any CPU
 		{F7CAB55A-B629-49FC-B00E-6CDE4491ACDD}.Release|x64.Build.0 = Release|Any CPU
+		{B6A8BD6E-EF22-4F20-938C-168F37F51571}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{B6A8BD6E-EF22-4F20-938C-168F37F51571}.Debug|Any CPU.Build.0 = Debug|x64
+		{B6A8BD6E-EF22-4F20-938C-168F37F51571}.Debug|x64.ActiveCfg = Debug|x64
+		{B6A8BD6E-EF22-4F20-938C-168F37F51571}.Debug|x64.Build.0 = Debug|x64
+		{B6A8BD6E-EF22-4F20-938C-168F37F51571}.Release|Any CPU.ActiveCfg = Release|x64
+		{B6A8BD6E-EF22-4F20-938C-168F37F51571}.Release|Any CPU.Build.0 = Release|x64
+		{B6A8BD6E-EF22-4F20-938C-168F37F51571}.Release|x64.ActiveCfg = Release|x64
+		{B6A8BD6E-EF22-4F20-938C-168F37F51571}.Release|x64.Build.0 = Release|x64
 		{7DEB2FE0-C777-43F8-A318-3D31DC483474}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{7DEB2FE0-C777-43F8-A318-3D31DC483474}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7DEB2FE0-C777-43F8-A318-3D31DC483474}.Debug|x64.ActiveCfg = Debug|Any CPU

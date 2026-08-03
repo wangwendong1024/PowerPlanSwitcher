@@ -1,5 +1,6 @@
 namespace PowerPlanSwitcher.WatchdogService;
 
+using System.Diagnostics;
 using System.Text;
 
 internal sealed class WatchdogLogger : IDisposable
@@ -31,13 +32,22 @@ internal sealed class WatchdogLogger : IDisposable
         var line =
             $"{DateTimeOffset.Now:O} [{level}] {message}{Environment.NewLine}";
 
-        lock (syncRoot)
+        try
         {
-            Directory.CreateDirectory(LogDirectory);
-            var logPath = Path.Combine(
-                LogDirectory,
-                $"watchdog-{DateTimeOffset.Now:yyyyMMdd}.log");
-            File.AppendAllText(logPath, line, Utf8NoBom);
+            lock (syncRoot)
+            {
+                Directory.CreateDirectory(LogDirectory);
+                var logPath = Path.Combine(
+                    LogDirectory,
+                    $"watchdog-{DateTimeOffset.Now:yyyyMMdd}.log");
+                File.AppendAllText(logPath, line, Utf8NoBom);
+            }
+        }
+        catch (Exception ex)
+        {
+            // Logging must not terminate the watchdog or incident recorder.
+            Trace.WriteLine(
+                $"PowerPlanSwitcher watchdog log write failed: {ex.Message}");
         }
     }
 }

@@ -15,8 +15,8 @@
         <MediaTemplate EmbedCab="yes" />
         <Property Id="ARPCONTACT"
                   Value="$(var.Manufacturer)" />
-        <Launch Condition="VersionNT &gt;= 601"
-                Message="PowerPlanSwitcher requires Windows 7 or newer." />
+        <Launch Condition="VersionNT &gt; 601 OR (VersionNT = 601 AND ServicePackLevel &gt;= 1)"
+                Message="PowerPlanSwitcher requires Windows 7 SP1 or newer." />
 
         <Feature Id="ProductFeature"
                  Title="$(var.ProductComponent)"
@@ -57,7 +57,7 @@
             </Files>
             <Files Include="$(var.PublishedAppDir)\Resources\*.*"
                    Subdirectory="Resources"/>
-            
+
             <Component Id="ProductComponent"
                        Guid="EC4DAFD1-0E6C-4FDE-AF27-BBBFE3C11770"
                        Bitness="always64">
@@ -91,7 +91,7 @@
                                 Type="ownProcess"
                                 Name="PowerPlanSwitcherWatchdog"
                                 DisplayName="PowerPlanSwitcher Watchdog Service"
-                                Description="Restarts Windows when the configured gateway stays unreachable or a remote desktop session stays disconnected."
+                                Description="Records one-second local incident evidence to SQLite and can restart Windows when the configured gateway stays unreachable or an RDP session stays disconnected."
                                 Start="auto"
                                 Account="LocalSystem"
                                 ErrorControl="normal" />
@@ -103,6 +103,20 @@
                                 Remove="uninstall"
                                 Wait="yes" />
             </Component>
+
+            <Component Id="ThirdPartyNoticesComponent"
+                       Guid="D8B41E08-1D63-41AF-A64A-6AC21E89448D"
+                       Bitness="always64">
+                <File Id="ThirdPartyNotices.md"
+                      Source="$(var.PowerPlanSwitcher.ProjectDir)..\THIRD_PARTY_NOTICES.md"
+                      KeyPath="yes" />
+            </Component>
+
+            <!--
+              IncidentRecorder databases, WAL files, reports and diagnostic ZIPs
+              are runtime evidence under ProgramData. They are intentionally not
+              MSI components, so upgrade and uninstall preserve them.
+            -->
         </ComponentGroup>
     </Fragment>
 
@@ -143,7 +157,7 @@
             <Custom Action="LaunchProduct"
                     After="InstallFinalize" />
             <Custom Action="SetCloseCmdLine"
-                Before="CloseProduct" />
+                    Before="CloseProduct" />
             <Custom Action="CloseProduct"
                     Before="LaunchConditions" />
             <Custom Action="UpdateCmdToKill"

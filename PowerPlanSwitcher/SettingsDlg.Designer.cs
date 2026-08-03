@@ -87,6 +87,9 @@ namespace PowerPlanSwitcher
             LblGatewayWatchdogHost = new Label();
             TxbGatewayWatchdogHost = new TextBox();
             ChbRemoteSessionWatchdogEnabled = new CheckBox();
+            ChbIncidentRecorderEnabled = new CheckBox();
+            BtnViewIncidentTimeline = new Button();
+            BtnExportDiagnostics = new Button();
             TipHints = new ToolTip(components);
             ((System.ComponentModel.ISupportInitialize)DgvPowerSchemes).BeginInit();
             ((System.ComponentModel.ISupportInitialize)DgvRules).BeginInit();
@@ -501,9 +504,9 @@ namespace PowerPlanSwitcher
             tableLayoutPanel5.Location = new Point(3, 3);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
             tableLayoutPanel5.RowCount = 3;
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 42F));
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 32F));
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 26F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 38F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 28F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 34F));
             tableLayoutPanel5.Size = new Size(1138, 303);
             tableLayoutPanel5.TabIndex = 30;
             // 
@@ -750,9 +753,9 @@ namespace PowerPlanSwitcher
             tableLayoutPanel5.SetColumnSpan(groupBoxGatewayWatchdog, 3);
             groupBoxGatewayWatchdog.Controls.Add(tableLayoutPanelGatewayWatchdog);
             groupBoxGatewayWatchdog.Dock = DockStyle.Fill;
-            groupBoxGatewayWatchdog.Location = new Point(3, 227);
+            groupBoxGatewayWatchdog.Location = new Point(3, 203);
             groupBoxGatewayWatchdog.Name = "groupBoxGatewayWatchdog";
-            groupBoxGatewayWatchdog.Size = new Size(1132, 73);
+            groupBoxGatewayWatchdog.Size = new Size(1132, 97);
             groupBoxGatewayWatchdog.TabIndex = 35;
             groupBoxGatewayWatchdog.TabStop = false;
             groupBoxGatewayWatchdog.Text = "Gateway Watchdog";
@@ -768,13 +771,17 @@ namespace PowerPlanSwitcher
             tableLayoutPanelGatewayWatchdog.Controls.Add(TxbGatewayWatchdogHost, 2, 0);
             tableLayoutPanelGatewayWatchdog.Controls.Add(ChbRemoteSessionWatchdogEnabled, 0, 1);
             tableLayoutPanelGatewayWatchdog.SetColumnSpan(ChbRemoteSessionWatchdogEnabled, 3);
+            tableLayoutPanelGatewayWatchdog.Controls.Add(ChbIncidentRecorderEnabled, 0, 2);
+            tableLayoutPanelGatewayWatchdog.Controls.Add(BtnViewIncidentTimeline, 1, 2);
+            tableLayoutPanelGatewayWatchdog.Controls.Add(BtnExportDiagnostics, 2, 2);
             tableLayoutPanelGatewayWatchdog.Dock = DockStyle.Fill;
             tableLayoutPanelGatewayWatchdog.Location = new Point(3, 19);
             tableLayoutPanelGatewayWatchdog.Name = "tableLayoutPanelGatewayWatchdog";
-            tableLayoutPanelGatewayWatchdog.RowCount = 2;
-            tableLayoutPanelGatewayWatchdog.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanelGatewayWatchdog.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanelGatewayWatchdog.Size = new Size(1126, 51);
+            tableLayoutPanelGatewayWatchdog.RowCount = 3;
+            tableLayoutPanelGatewayWatchdog.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanelGatewayWatchdog.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanelGatewayWatchdog.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanelGatewayWatchdog.Size = new Size(1126, 75);
             tableLayoutPanelGatewayWatchdog.TabIndex = 0;
             // 
             // ChbGatewayWatchdogEnabled
@@ -817,6 +824,39 @@ namespace PowerPlanSwitcher
             ChbRemoteSessionWatchdogEnabled.TabIndex = 3;
             ChbRemoteSessionWatchdogEnabled.Text = "Restart Windows if Remote Desktop stays disconnected";
             ChbRemoteSessionWatchdogEnabled.UseVisualStyleBackColor = true;
+            //
+            // ChbIncidentRecorderEnabled
+            //
+            ChbIncidentRecorderEnabled.Anchor = AnchorStyles.Left;
+            ChbIncidentRecorderEnabled.AutoSize = true;
+            ChbIncidentRecorderEnabled.Location = new Point(3, 53);
+            ChbIncidentRecorderEnabled.Name = "ChbIncidentRecorderEnabled";
+            ChbIncidentRecorderEnabled.Size = new Size(260, 19);
+            ChbIncidentRecorderEnabled.TabIndex = 4;
+            ChbIncidentRecorderEnabled.Text = "Enable incident recorder (one-second sampling)";
+            ChbIncidentRecorderEnabled.UseVisualStyleBackColor = true;
+            //
+            // BtnViewIncidentTimeline
+            //
+            BtnViewIncidentTimeline.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            BtnViewIncidentTimeline.Location = new Point(261, 51);
+            BtnViewIncidentTimeline.Name = "BtnViewIncidentTimeline";
+            BtnViewIncidentTimeline.Size = new Size(148, 23);
+            BtnViewIncidentTimeline.TabIndex = 5;
+            BtnViewIncidentTimeline.Text = "View incident timeline...";
+            BtnViewIncidentTimeline.UseVisualStyleBackColor = true;
+            BtnViewIncidentTimeline.Click += BtnViewIncidentTimeline_Click;
+            //
+            // BtnExportDiagnostics
+            //
+            BtnExportDiagnostics.Anchor = AnchorStyles.Left;
+            BtnExportDiagnostics.Location = new Point(415, 51);
+            BtnExportDiagnostics.Name = "BtnExportDiagnostics";
+            BtnExportDiagnostics.Size = new Size(180, 23);
+            BtnExportDiagnostics.TabIndex = 6;
+            BtnExportDiagnostics.Text = "Export diagnostic bundle...";
+            BtnExportDiagnostics.UseVisualStyleBackColor = true;
+            BtnExportDiagnostics.Click += BtnExportDiagnostics_Click;
             //
             // TipHints
             //
@@ -925,5 +965,8 @@ namespace PowerPlanSwitcher
         private Label LblGatewayWatchdogHost;
         private TextBox TxbGatewayWatchdogHost;
         private CheckBox ChbRemoteSessionWatchdogEnabled;
+        private CheckBox ChbIncidentRecorderEnabled;
+        private Button BtnViewIncidentTimeline;
+        private Button BtnExportDiagnostics;
     }
 }

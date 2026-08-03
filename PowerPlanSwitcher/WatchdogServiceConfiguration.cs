@@ -19,6 +19,16 @@ internal sealed class WatchdogServiceConfiguration
 
     public bool RemoteSessionWatchdogEnabled { get; set; } = true;
 
+    public bool IncidentRecorderEnabled { get; set; } = true;
+
+    public int IncidentSampleIntervalSeconds { get; set; } = 1;
+
+    public int IncidentRetentionDays { get; set; } = 7;
+
+    public int IncidentMaxDatabaseMegabytes { get; set; } = 256;
+
+    public int IncidentPingTimeoutMilliseconds { get; set; } = 750;
+
     public int PingIntervalSeconds { get; set; } = 10;
 
     public int FailureThresholdSeconds { get; set; } = 300;
@@ -65,9 +75,16 @@ internal sealed class WatchdogServiceConfiguration
         }
         catch
         {
-            return new WatchdogServiceConfiguration();
+            return CreateSafeFallback();
         }
     }
+
+    private static WatchdogServiceConfiguration CreateSafeFallback() => new()
+    {
+        GatewayWatchdogEnabled = false,
+        RemoteSessionWatchdogEnabled = false,
+        IncidentRecorderEnabled = true,
+    };
 
     public ServiceConfigurationApplyResult SaveAndRestartService()
     {

@@ -75,6 +75,15 @@ public partial class SettingsDlg : Form
         TipHints.SetToolTip(
             ChbRemoteSessionWatchdogEnabled,
             UiText.RemoteSessionWatchdogHint);
+        TipHints.SetToolTip(
+            ChbIncidentRecorderEnabled,
+            UiText.IncidentRecorderHint);
+        TipHints.SetToolTip(
+            BtnViewIncidentTimeline,
+            UiText.IncidentRecorderHint);
+        TipHints.SetToolTip(
+            BtnExportDiagnostics,
+            UiText.IncidentRecorderHint);
         ChbGatewayWatchdogEnabled.CheckedChanged +=
             (_, _) => UpdateGatewayWatchdogControls();
     }
@@ -109,6 +118,9 @@ public partial class SettingsDlg : Form
         LblGatewayWatchdogHost.Text = UiText.GatewayWatchdogHostLabel;
         ChbRemoteSessionWatchdogEnabled.Text =
             UiText.RemoteSessionWatchdogEnabled;
+        ChbIncidentRecorderEnabled.Text = UiText.IncidentRecorderEnabled;
+        BtnViewIncidentTimeline.Text = UiText.ViewIncidentTimeline;
+        BtnExportDiagnostics.Text = UiText.ExportDiagnosticBundle;
         ChbExtendedLogging.Text = UiText.ExtendedLogging;
         BtnOpenLogFolder.Text = UiText.OpenLogFolder;
         BtnExportLog.Text = UiText.ExportLog;
@@ -184,6 +196,8 @@ public partial class SettingsDlg : Form
             watchdogServiceConfiguration.GatewayHost;
         ChbRemoteSessionWatchdogEnabled.Checked =
             watchdogServiceConfiguration.RemoteSessionWatchdogEnabled;
+        ChbIncidentRecorderEnabled.Checked =
+            watchdogServiceConfiguration.IncidentRecorderEnabled;
         UpdateGatewayWatchdogControls();
 
         base.OnLoad(e);
@@ -316,6 +330,8 @@ public partial class SettingsDlg : Form
             TxbGatewayWatchdogHost.Text.Trim();
         watchdogServiceConfiguration.RemoteSessionWatchdogEnabled =
             ChbRemoteSessionWatchdogEnabled.Checked;
+        watchdogServiceConfiguration.IncidentRecorderEnabled =
+            ChbIncidentRecorderEnabled.Checked;
         var serviceConfigurationResult =
             watchdogServiceConfiguration.SaveAndRestartService();
         if (!serviceConfigurationResult.Success)
@@ -657,6 +673,100 @@ public partial class SettingsDlg : Form
 
     private void BtnExportLog_Click(object sender, EventArgs e) =>
         Program.ExportLog();
+
+    private async void BtnViewIncidentTimeline_Click(
+        object sender,
+        EventArgs e)
+    {
+        SetIncidentRecorderCommandsEnabled(false);
+        UseWaitCursor = true;
+
+        try
+        {
+            var result = await IncidentRecorderCommands.CreateReportAsync();
+            if (!result.Success || string.IsNullOrWhiteSpace(result.OutputPath))
+            {
+                ShowIncidentRecorderError(result.Message);
+                return;
+            }
+
+            var openResult =
+                IncidentRecorderCommands.OpenReport(result.OutputPath);
+            if (!openResult.Success)
+            {
+                ShowIncidentRecorderError(openResult.Message);
+            }
+        }
+        finally
+        {
+            if (!IsDisposed)
+            {
+                UseWaitCursor = false;
+                SetIncidentRecorderCommandsEnabled(true);
+            }
+        }
+    }
+
+    private async void BtnExportDiagnostics_Click(object sender, EventArgs e)
+    {
+        using var saveDialog = new SaveFileDialog
+        {
+            AddExtension = true,
+            DefaultExt = "zip",
+            FileName =
+                $"PowerPlanSwitcher-diagnostics-{DateTime.Now:yyyyMMdd-HHmmss}.zip",
+            Filter = UiText.IncidentZipFilter,
+            OverwritePrompt = true,
+            Title = UiText.IncidentExportDialogTitle,
+        };
+        if (saveDialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        SetIncidentRecorderCommandsEnabled(false);
+        UseWaitCursor = true;
+
+        try
+        {
+            var result = await IncidentRecorderCommands.ExportDiagnosticsAsync(
+                saveDialog.FileName);
+            if (!result.Success || string.IsNullOrWhiteSpace(result.OutputPath))
+            {
+                ShowIncidentRecorderError(result.Message);
+                return;
+            }
+
+            MessageBox.Show(
+                this,
+                UiText.IncidentExportSucceeded(result.OutputPath),
+                UiText.IncidentRecorderTitle,
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+        finally
+        {
+            if (!IsDisposed)
+            {
+                UseWaitCursor = false;
+                SetIncidentRecorderCommandsEnabled(true);
+            }
+        }
+    }
+
+    private void ShowIncidentRecorderError(string message) =>
+        MessageBox.Show(
+            this,
+            message,
+            UiText.IncidentRecorderTitle,
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Warning);
+
+    private void SetIncidentRecorderCommandsEnabled(bool enabled)
+    {
+        BtnViewIncidentTimeline.Enabled = enabled;
+        BtnExportDiagnostics.Enabled = enabled;
+    }
 
     private void UpdateGatewayWatchdogControls() =>
         TxbGatewayWatchdogHost.Enabled = ChbGatewayWatchdogEnabled.Checked;

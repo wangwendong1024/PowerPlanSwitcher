@@ -30,6 +30,19 @@ internal sealed class WatchdogOptions
 
     public int RestartDelaySeconds { get; set; }
 
+    public bool IncidentRecorderEnabled { get; set; } = true;
+
+    public int IncidentSampleIntervalSeconds { get; set; } = 1;
+
+    public int IncidentRetentionDays { get; set; } = 7;
+
+    public int IncidentMaxDatabaseMegabytes { get; set; } = 256;
+
+    public int IncidentPingTimeoutMilliseconds { get; set; } = 750;
+
+    [JsonIgnore]
+    public bool ConfigurationLoadFailed { get; private set; }
+
     public static string ConfigDirectory { get; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
         "PowerPlanSwitcher");
@@ -68,6 +81,25 @@ internal sealed class WatchdogOptions
     public TimeSpan RestartDelay =>
         TimeSpan.FromSeconds(Math.Clamp(RestartDelaySeconds, 0, 3600));
 
+    [JsonIgnore]
+    public TimeSpan IncidentSampleInterval =>
+        TimeSpan.FromSeconds(Math.Clamp(IncidentSampleIntervalSeconds, 1, 60));
+
+    [JsonIgnore]
+    public TimeSpan IncidentPingTimeout =>
+        TimeSpan.FromMilliseconds(Math.Clamp(
+            IncidentPingTimeoutMilliseconds,
+            100,
+            5000));
+
+    [JsonIgnore]
+    public int ClampedIncidentRetentionDays =>
+        Math.Clamp(IncidentRetentionDays, 1, 90);
+
+    [JsonIgnore]
+    public int ClampedIncidentMaxDatabaseMegabytes =>
+        Math.Clamp(IncidentMaxDatabaseMegabytes, 32, 4096);
+
     public static WatchdogOptions LoadOrCreate(WatchdogLogger logger)
     {
         Directory.CreateDirectory(ConfigDirectory);
@@ -101,17 +133,27 @@ internal sealed class WatchdogOptions
                 + $"ConfigPath={ConfigPath} "
                 + $"GatewayWatchdogEnabled={options.GatewayWatchdogEnabled} "
                 + $"GatewayHost={(string.IsNullOrWhiteSpace(options.GatewayHost) ? "<auto>" : options.GatewayHost)} "
-                + $"RemoteSessionWatchdogEnabled={options.RemoteSessionWatchdogEnabled}");
+                + $"RemoteSessionWatchdogEnabled={options.RemoteSessionWatchdogEnabled} "
+                + $"IncidentRecorderEnabled={options.IncidentRecorderEnabled} "
+                + $"IncidentSampleIntervalSeconds={options.IncidentSampleInterval.TotalSeconds:0}");
             return options;
         }
         catch (Exception ex)
         {
             logger.Error(
                 ex,
-                "Failed to read watchdog configuration. Using defaults.");
-            return new WatchdogOptions();
+                "Failed to read watchdog configuration. Automatic restarts are disabled; incident recording remains enabled.");
+            return CreateSafeFallback();
         }
     }
+
+    private static WatchdogOptions CreateSafeFallback() => new()
+    {
+        GatewayWatchdogEnabled = false,
+        RemoteSessionWatchdogEnabled = false,
+        IncidentRecorderEnabled = true,
+        ConfigurationLoadFailed = true,
+    };
 
     private static void Write(WatchdogOptions options)
     {

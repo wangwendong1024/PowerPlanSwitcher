@@ -198,6 +198,11 @@ dotnet publish $serviceProjectPath `
 
 $publishedExecutablePath = Join-Path $publishDir "PowerPlanSwitcher.exe"
 $publishedServiceExecutablePath = Join-Path $publishDir "PowerPlanSwitcher.WatchdogService.exe"
+$publishedSqliteNativePath = Join-Path $publishDir "e_sqlite3.dll"
+if (-not (Test-Path $publishedSqliteNativePath)) {
+    throw "SQLite native runtime was not published: $publishedSqliteNativePath"
+}
+
 if ($SignOutput) {
     Invoke-SignedFile `
         -SignToolPath $signToolPath `

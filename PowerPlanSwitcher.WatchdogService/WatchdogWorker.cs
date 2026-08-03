@@ -4,6 +4,7 @@ internal sealed class WatchdogWorker
 {
     private readonly WatchdogLogger logger;
     private readonly WatchdogOptions options;
+    private readonly IIncidentEventSink incidentEvents;
 
     private DateTimeOffset? gatewayFirstFailureUtc;
     private DateTimeOffset gatewayLastFailureLogUtc = DateTimeOffset.MinValue;
@@ -13,10 +14,14 @@ internal sealed class WatchdogWorker
     private bool remoteSessionSeenSinceStart;
     private bool restartRequested;
 
-    public WatchdogWorker(WatchdogOptions options, WatchdogLogger logger)
+    public WatchdogWorker(
+        WatchdogOptions options,
+        WatchdogLogger logger,
+        IIncidentEventSink? incidentEvents = null)
     {
         this.options = options;
         this.logger = logger;
+        this.incidentEvents = incidentEvents ?? NullIncidentEventSink.Instance;
     }
 
     public async Task RunAsync(CancellationToken cancellationToken)
@@ -28,12 +33,11 @@ internal sealed class WatchdogWorker
             + $"RemoteDisconnectThresholdSeconds={options.RemoteDisconnectThreshold.TotalSeconds:0} "
             + $"ConfigPath={WatchdogOptions.ConfigPath}");
 
-        await RunSingleCheckAsync(cancellationToken).ConfigureAwait(false);
-
-        using var timer = new PeriodicTimer(options.PingInterval);
-
         try
         {
+            await RunSingleCheckAsync(cancellationToken).ConfigureAwait(false);
+
+            using var timer = new PeriodicTimer(options.PingInterval);
             while (await timer.WaitForNextTickAsync(cancellationToken)
                        .ConfigureAwait(false))
             {
@@ -42,6 +46,7 @@ internal sealed class WatchdogWorker
             }
         }
         catch (OperationCanceledException)
+            when (cancellationToken.IsCancellationRequested)
         {
             logger.Information("Watchdog worker stopped.");
         }
@@ -51,7 +56,8 @@ internal sealed class WatchdogWorker
     {
         var now = DateTimeOffset.UtcNow;
         await CheckGatewayAsync(now, cancellationToken).ConfigureAwait(false);
-        CheckRemoteSessions(now);
+        cancellationToken.ThrowIfCancellationRequested();
+        await CheckRemoteSessionsAsync(now).ConfigureAwait(false);
     }
 
     private async Task CheckGatewayAsync(
@@ -124,13 +130,14 @@ internal sealed class WatchdogWorker
             return;
         }
 
-        RequestRestart(
-            "PowerPlanSwitcher watchdog: gateway "
-            + $"{result.Target} unreachable for at least "
-            + $"{options.FailureThreshold.TotalMinutes:0} minutes.");
+        await RequestRestartAsync(
+                "PowerPlanSwitcher watchdog: gateway "
+                + $"{result.Target} unreachable for at least "
+                + $"{options.FailureThreshold.TotalMinutes:0} minutes.")
+            .ConfigureAwait(false);
     }
 
-    private void CheckRemoteSessions(DateTimeOffset now)
+    private async Task CheckRemoteSessionsAsync(DateTimeOffset now)
     {
         if (!options.RemoteSessionWatchdogEnabled || restartRequested)
         {
@@ -193,13 +200,14 @@ internal sealed class WatchdogWorker
             return;
         }
 
-        RequestRestart(
-            "PowerPlanSwitcher watchdog: no active remote desktop session "
-            + "for at least "
-            + $"{options.RemoteDisconnectThreshold.TotalMinutes:0} minutes.");
+        await RequestRestartAsync(
+                "PowerPlanSwitcher watchdog: no active remote desktop session "
+                + "for at least "
+                + $"{options.RemoteDisconnectThreshold.TotalMinutes:0} minutes.")
+            .ConfigureAwait(false);
     }
 
-    private void RequestRestart(string reason)
+    private async Task RequestRestartAsync(string reason)
     {
         if (restartRequested)
         {
@@ -207,6 +215,36 @@ internal sealed class WatchdogWorker
         }
 
         restartRequested = true;
+        logger.Error(
+            "Automatic restart threshold reached; persisting the incident marker before requesting Windows restart. "
+            + $"Reason={reason}");
+
+        IncidentCommitResult commitResult;
+        try
+        {
+            commitResult = await incidentEvents.RecordAndCommitAsync(
+                    "watchdog",
+                    "automatic_restart_requested",
+                    4,
+                    reason,
+                    TimeSpan.FromSeconds(6))
+                .ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            commitResult = IncidentCommitResult.Failed;
+            logger.Error(
+                ex,
+                "Unexpected failure while committing the automatic restart incident marker.");
+        }
+
+        if (commitResult is not IncidentCommitResult.Committed
+            and not IncidentCommitResult.Disabled)
+        {
+            logger.Warning(
+                "The automatic restart incident marker was not confirmed in SQLite before restart. "
+                + $"CommitResult={commitResult}");
+        }
 
         try
         {
